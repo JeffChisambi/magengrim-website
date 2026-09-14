@@ -1,0 +1,6 @@
+# Per-user Claude Code permission settings; launch.json is shared on purpose.
+.claude/settings.local.json
+
+# OS noise
+.DS_Store
+Thumbs.db

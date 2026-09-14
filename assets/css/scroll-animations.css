@@ -1,0 +1,127 @@
+.elementor-248 .elementor-element.elementor-element-1d9ff4 img {
+  width: 80px;
+  height: auto;
+  max-width: 80px;
+}
+
+@media (max-width: 767px) {
+  .elementor-248 .elementor-element.elementor-element-1d9ff4 img {
+    width: 60px;
+    max-width: 60px;
+  }
+
+  .elementor-element-405ac39 .elementor-element-094d8f8 > .elementor-container,
+  .elementor-element-405ac39 .elementor-element-b4762e3 > .elementor-container,
+  .elementor-element-405ac39 .elementor-element-a42aa3f > .elementor-container,
+  .elementor-element-405ac39 .elementor-element-0c28368 > .elementor-container {
+    flex-direction: column-reverse;
+  }
+}
+
+.jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu {
+  display: none !important;
+}
+
+.jeg-elementor-kit.jkit-nav-menu .jkit-nav-identity-panel {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
+  .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu {
+    display: block !important;
+    position: relative;
+    float: right;
+    background: none;
+    border: solid 1px #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 6px 8px;
+    color: #333;
+    z-index: 10001;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-hamburger-menu svg {
+    fill: #333;
+    display: block;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper {
+    position: fixed !important;
+    top: 0 !important;
+    left: -360px !important;
+    width: 100% !important;
+    max-width: 360px !important;
+    height: 100% !important;
+    background-color: #f7f7f7 !important;
+    z-index: 10000 !important;
+    transition: left 0.4s ease !important;
+    overflow: hidden !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper.active {
+    left: 0 !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-identity-panel {
+    display: flex !important;
+    padding: 12px 20px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-nav-site-title {
+    display: none !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-close-menu {
+    display: block !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    padding: 8px !important;
+    font-size: 24px !important;
+    color: #333 !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu-container {
+    overflow: hidden !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu {
+    display: block !important;
+    height: auto !important;
+    overflow: hidden !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu li {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-menu-wrapper .jkit-menu > li > a {
+    display: block !important;
+    padding: 14px 20px !important;
+    color: #333 !important;
+    text-decoration: none !important;
+    font-size: 16px !important;
+    border-bottom: 1px solid #eee !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 9999 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
+  }
+
+  .jeg-elementor-kit.jkit-nav-menu .jkit-overlay.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}

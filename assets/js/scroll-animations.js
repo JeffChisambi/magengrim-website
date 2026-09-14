@@ -1,0 +1,161 @@
+/* ==========================================================================
+   Magengrim — motion layer
+   Tags content elements for entrance animation and reveals them on scroll.
+   No dependencies. Degrades to fully-visible content if anything is missing.
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var reduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduced) return;
+
+  /* --- 1. Decide what animates ------------------------------------------ */
+
+  // Selector -> animation style. Order matters: first match wins.
+  var RULES = [
+    [".elementor-widget-heading", "up"],
+    [".elementor-widget-text-editor", "up"],
+    [".elementor-widget-button", "up"],
+    [".elementor-widget-jkit_button", "up"],
+    [".elementor-widget-image", "zoom"],
+    [".elementor-widget-icon-box", "up"],
+    [".elementor-widget-image-box", "up"],
+    [".elementor-widget-icon-list", "up"],
+    [".elementor-widget-jkit_icon_box", "up"],
+    [".elementor-widget-jkit_accordion", "fade"],
+    [".elementor-widget-jkit_video_button", "zoom"],
+    [".elementor-widget-social-icons", "up"],
+    [".elementor-widget-jkit_nav_menu", null], // never animate the nav
+    [".elementor-widget-form", "up"],
+    [".elementor-widget-metform", "up"]
+  ];
+
+  function styleFor(el) {
+    for (var i = 0; i < RULES.length; i++) {
+      if (el.classList.contains(RULES[i][0].slice(1))) return RULES[i][1];
+    }
+    return null;
+  }
+
+  // Widgets inside the site header must not fade in on scroll.
+  function inHeader(el) {
+    return !!el.closest(".ekit-template-content-header");
+  }
+
+  var targets = [];
+
+  // Elements that carry data-anim in the markup (hand-built sections such as
+  // the hero). These are hidden by CSS until revealed, so they must be picked
+  // up here or they never appear at all.
+  var preTagged = document.querySelectorAll("[data-anim]");
+  for (var p = 0; p < preTagged.length; p++) {
+    if (inHeader(preTagged[p])) continue;
+    targets.push(preTagged[p]);
+  }
+
+  var widgets = document.querySelectorAll(".elementor-widget");
+
+  for (var i = 0; i < widgets.length; i++) {
+    var el = widgets[i];
+    if (inHeader(el)) continue;
+    if (el.hasAttribute("data-anim")) continue;
+    // Never hide a widget nested inside an already-animating ancestor.
+    if (el.closest("[data-anim]") && el.closest("[data-anim]") !== el) continue;
+    var style = styleFor(el);
+    if (!style) continue;
+    el.setAttribute("data-anim", style);
+    targets.push(el);
+  }
+
+  if (!targets.length) return;
+
+  /* --- 2. Stagger siblings ---------------------------------------------- */
+
+  // Elements that share a parent reveal one after another, capped so a long
+  // column never leaves the reader waiting.
+  var STEP = 90; // ms
+  var MAX_STEP = 4;
+  var seen = typeof Map === "function" ? new Map() : null;
+
+  if (seen) {
+    targets.forEach(function (el) {
+      var parent = el.parentNode;
+      var n = seen.get(parent) || 0;
+      seen.set(parent, n + 1);
+      if (n > 0) {
+        el.style.setProperty("--mg-delay", Math.min(n, MAX_STEP) * STEP + "ms");
+      }
+    });
+  }
+
+  /* --- 3. Reveal on scroll ---------------------------------------------- */
+
+  function revealAll() {
+    targets.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    revealAll();
+    return;
+  }
+
+  var io = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      });
+    },
+    {
+      // Fire slightly before the element reaches the viewport edge so the
+      // motion finishes as it settles into view.
+      rootMargin: "0px 0px -12% 0px",
+      threshold: 0.08
+    }
+  );
+
+  targets.forEach(function (el) {
+    io.observe(el);
+  });
+
+  // Anything already above the fold on load reveals immediately, so the first
+  // screen is never blank.
+  window.requestAnimationFrame(function () {
+    targets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.9) {
+        el.classList.add("is-visible");
+        io.unobserve(el);
+      }
+    });
+  });
+
+  // Safety net: if observation somehow never fires, show everything.
+  window.setTimeout(revealAll, 4000);
+
+  /* --- 4. Smooth in-page anchors ---------------------------------------- */
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    var id = link.getAttribute("href");
+    if (!id || id === "#" || id.length < 2) return;
+
+    var target = document.querySelector(id);
+    if (!target) return;
+
+    e.preventDefault();
+    var header = document.querySelector(".ekit-template-content-header");
+    var offset = header ? header.offsetHeight + 12 : 0;
+    var top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  });
+})();
