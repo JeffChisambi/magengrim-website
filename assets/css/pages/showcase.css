@@ -82,7 +82,7 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.035);
-  transition: border-color 240ms var(--mg-ease), box-shadow 240ms var(--mg-ease), background-color 240ms var(--mg-ease);
+  transition: border-color 240ms var(--mg-ease), background-color 240ms var(--mg-ease);
 }
 
 .mg-show .mg-show__item:hover {
@@ -92,7 +92,6 @@
 .mg-show .mg-show__item:has(.mg-show__tab[aria-selected="true"]) {
   border-color: rgba(154, 124, 245, 0.5);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 12px 32px -18px rgba(103, 61, 230, 0.7);
 }
 
 /* The theme's global `button` reset is overridden explicitly. */
@@ -236,7 +235,6 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1421 / 1107;
-  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.18));
 }
 
 .mg-show .mg-show__frame {
