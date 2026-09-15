@@ -25,20 +25,6 @@
   color: var(--show-ink);
 }
 
-/* A soft brand-coloured pool of light behind the laptop, so a black device
-   does not dissolve into a black ground. */
-.mg-show::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  right: -10%;
-  top: 8%;
-  width: 62%;
-  height: 84%;
-  background: radial-gradient(50% 50% at 55% 50%, rgba(103, 61, 230, 0.28) 0%, rgba(103, 61, 230, 0.1) 45%, rgba(103, 61, 230, 0) 72%);
-  pointer-events: none;
-}
-
 .mg-show .mg-show__inner {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.4fr);
