@@ -130,42 +130,43 @@
     return;
   }
 
+  // Two observers: one reveals a piece once a fair part of it is in the
+  // viewport, the other hides it again only once it has left the viewport
+  // entirely, so the motion runs both ways without flickering at the edges.
   var io = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        io.unobserve(entry.target);
+        if (entry.isIntersecting) entry.target.classList.add("is-visible");
       });
     },
-    {
-      // Fire slightly before the element reaches the viewport edge so the
-      // motion finishes as it settles into view.
-      rootMargin: "0px 0px -12% 0px",
-      threshold: 0.08
-    }
+    { rootMargin: "0px 0px -10% 0px", threshold: 0.15 }
+  );
+  var out = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) entry.target.classList.remove("is-visible");
+      });
+    },
+    { rootMargin: "0px", threshold: 0 }
   );
 
   targets.forEach(function (el) {
     io.observe(el);
+    out.observe(el);
   });
 
-  // Anything already above the fold on load reveals immediately, so the first
-  // screen is never blank.
+  // Anything already on the first screen reveals on load, so the top of the
+  // page is never blank.
   function revealAboveFold() {
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.9) {
+      if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
         el.classList.add("is-visible");
-        io.unobserve(el);
       }
     });
   }
-  revealAboveFold();                                     // now, so the hero never waits
-  window.requestAnimationFrame(revealAboveFold);         // and again once laid out
-
-  // Safety net: if observation somehow never fires, show everything.
-  window.setTimeout(revealAll, 4000);
+  revealAboveFold();
+  window.requestAnimationFrame(revealAboveFold);
 
   /* --- 4. Smooth in-page anchors ---------------------------------------- */
 

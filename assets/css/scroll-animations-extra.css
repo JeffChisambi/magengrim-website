@@ -18,7 +18,6 @@ html.mg-js [data-anim] {
   transition:
     opacity var(--mg-dur) var(--mg-ease),
     transform var(--mg-dur) var(--mg-ease);
-  transition-delay: var(--mg-delay, 0ms);
 }
 
 html.mg-js [data-anim="up"]    { transform: translate3d(0, 26px, 0); }
@@ -27,9 +26,11 @@ html.mg-js [data-anim="left"]  { transform: translate3d(-28px, 0, 0); }
 html.mg-js [data-anim="right"] { transform: translate3d(28px, 0, 0); }
 html.mg-js [data-anim="zoom"]  { transform: scale(0.965); }
 
+/* the stagger applies coming in; going out, everything leaves together */
 html.mg-js [data-anim].is-visible {
   opacity: 1;
   transform: none;
+  transition-delay: var(--mg-delay, 0ms);
 }
 
 /* Images settle in with a whisper of scale rather than a slide. */
