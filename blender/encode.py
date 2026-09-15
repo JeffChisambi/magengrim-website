@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Encode a rendered PNG frame sequence into an H.264 MP4 via Blender's VSE.
 
-usage: blender -b -P encode.py -- <src_dir> <dst.mp4> [fps]
+usage: blender -b -P encode.py -- <src_dir> <dst.mp4> [fps] [crf: HIGH|MEDIUM|LOW]
 """
 import bpy, os, sys, glob
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SRC, DST = argv[0], argv[1]
 FPS = int(argv[2]) if len(argv) > 2 else 30
+CRF = argv[3].upper() if len(argv) > 3 else 'HIGH'   # Blender's presets: HIGH~crf20, MEDIUM~23, LOW~26
 
 files = sorted(glob.glob(os.path.join(SRC, "*.png")))
 if not files:
@@ -50,7 +51,7 @@ except Exception:
 r.image_settings.file_format = 'FFMPEG'
 r.ffmpeg.format = 'MPEG4'
 r.ffmpeg.codec = 'H264'
-r.ffmpeg.constant_rate_factor = 'HIGH'
+r.ffmpeg.constant_rate_factor = CRF
 r.ffmpeg.ffmpeg_preset = 'GOOD'
 r.ffmpeg.gopsize = 15
 r.ffmpeg.audio_codec = 'NONE'

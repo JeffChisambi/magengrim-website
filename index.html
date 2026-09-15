@@ -204,7 +204,9 @@
 
           <!-- ============================ 1. Invest (Pine) ============================ -->
           <div class="mg-app mg-app--shot" data-screen="invest">
-            <img class="mg-app__shot" src="assets/images/pine-site.webp" alt="The Pine website: the easiest way to invest, with Google Play and App Store download buttons" width="1500" height="712" loading="eager" decoding="async">
+            <video class="mg-app__shot" autoplay muted loop playsinline preload="metadata" poster="assets/images/pine-site.webp" width="1280" height="606" aria-label="The Pine website: the easiest way to invest, with Google Play and App Store download buttons" tabindex="-1">
+              <source src="assets/video/pine-site.mp4" type="video/mp4">
+            </video>
           </div>
 
           <!-- ============================ 2. Wallet ============================ -->
@@ -452,10 +454,10 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
-<script src="assets/js/showcase.js?v=4"></script>
+<script src="assets/js/showcase.js?v=5"></script>
 <script>
 (function () {
-  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video');
+  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video, .mg-app__shot');
   if (!vids.length) return;
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {

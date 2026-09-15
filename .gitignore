@@ -7,3 +7,6 @@ Thumbs.db
 
 # Blender frame sequences and render logs (regenerable from the build scripts)
 blender/out/
+
+# 9.6 MB source recording; the encoded assets/video/pine-site.mp4 is what ships
+assets/images/pinevideo.mp4
