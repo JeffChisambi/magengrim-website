@@ -384,24 +384,25 @@ a {
 }
 
 /* ==========================================================================
-   5. SCROLLBAR — thin, in the site accent (#5270AA)
+   5. SCROLLBAR — black: a near-black track with a dark grey thumb
    ========================================================================== */
 
 :root {
-  --mg-accent: #5270aa;
-  --mg-scrollbar-track: rgba(82, 112, 170, 0.08);
+  --mg-scrollbar-track: #000000;
+  --mg-scrollbar-thumb: #2a2833;
+  --mg-scrollbar-thumb-hover: #3d3a49;
 }
 
 /* Firefox */
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--mg-accent) var(--mg-scrollbar-track);
+  scrollbar-color: var(--mg-scrollbar-thumb) var(--mg-scrollbar-track);
 }
 
 /* WebKit / Chromium */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -409,27 +410,17 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--mg-accent);
+  background-color: var(--mg-scrollbar-thumb);
+  border: 2px solid var(--mg-scrollbar-track);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #6b87bd;
+  background-color: var(--mg-scrollbar-thumb-hover);
 }
 
 ::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Inside the dark mobile drawer the track reads better as a light tint. */
-.mg-drawer,
-.mg-drawer__nav {
-  scrollbar-width: thin;
-  scrollbar-color: var(--mg-accent) rgba(255, 255, 255, 0.06);
-}
-
-.mg-drawer__nav::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--mg-scrollbar-track);
 }
 
 /* ==========================================================================
@@ -454,12 +445,6 @@ html body {
 
 #page {
   padding-top: 0;
-}
-
-/* The drawer covers the viewport, so the body offset must not shift it. */
-.mg-drawer,
-.mg-scrim {
-  top: 0;
 }
 
 
