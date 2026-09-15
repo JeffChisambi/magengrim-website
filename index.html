@@ -46,7 +46,7 @@
 <meta name="msapplication-TileImage" content="favicon/favicon.png">
 
 <link rel="stylesheet" href="assets/css/scroll-animations.css">
-<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=8" media="all">
+<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=10" media="all">
 <link rel="stylesheet" href="assets/css/scroll-animations-extra.css">
 <link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
@@ -186,12 +186,12 @@
           <button class="mg-show__tab" id="show-tab-brand" role="tab" type="button"
                   aria-selected="false" aria-controls="show-panel-brand" tabindex="-1" data-show="brand">
             <span class="mg-show__num">03</span>
-            <span class="mg-show__tabtitle">Platforms for Institutions</span>
+            <span class="mg-show__tabtitle">Business &amp; Accounting Software</span>
           </button>
           <div class="mg-show__body" id="show-panel-brand" role="tabpanel" aria-labelledby="show-tab-brand" hidden>
-            <p class="mg-show__text">Branded investment and trading platforms for brokerages, banks and asset managers &#8212; dedicated infrastructure, web and mobile apps, hosted, monitored and maintained by our engineering team.</p>
+            <p class="mg-show__text">A business operating system for Malawian companies &#8212; accounting, invoicing, inventory and payments in one place, connected to our KwathuChat super app so customers can buy directly from trusted businesses and every sale lands in the books.</p>
             <div class="mg-show__actions">
-              <a class="mg-show__go" href="pages/contact-us.html" aria-label="Talk to us about platforms for institutions"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+              <a class="mg-show__go" href="pages/contact-us.html" aria-label="Talk to us about business and accounting software"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
             </div>
           </div>
         </li>
@@ -211,99 +211,75 @@
           </div>
 
           <!-- ============================ 2. Wallet ============================ -->
-          <div class="mg-app mg-app--wallet" data-screen="wallet" hidden>
-            <header class="mg-app__bar">
-              <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname">Pine Wallet</span></span>
-              <span class="mg-app__pill"><span class="mg-app__dot" aria-hidden="true"></span>Demo</span>
-              <span class="mg-app__bal">Hi, Jeffrey</span>
-            </header>
-            <div class="mg-app__main mg-app__main--wallet">
-              <section class="mg-app__walletcol">
-                <div class="mg-app__card">
-                  <p class="mg-app__h">Available balance</p>
-                  <p class="mg-app__big" id="mg-wbal" data-value="248500">MWK 248,500.00</p>
-                  <div class="mg-app__wbtns">
-                    <button type="button" class="mg-app__cta" data-flow="deposit">Deposit</button>
-                    <button type="button" class="mg-app__cta mg-app__cta--ghost" data-flow="withdraw">Withdraw</button>
-                  </div>
-                </div>
-                <div class="mg-app__flow" id="mg-flow" hidden>
-                  <p class="mg-app__h" id="mg-flowTitle">Deposit</p>
-                  <div class="mg-app__methods" role="group" aria-label="Method">
-                    <button type="button" class="is-on" data-method="Airtel Money">Mobile money</button>
-                    <button type="button" data-method="Visa card">Card</button>
-                    <button type="button" data-method="Bank transfer">Bank</button>
-                  </div>
-                  <div class="mg-app__amounts" role="group" aria-label="Amount">
-                    <button type="button" data-amt="5000">5,000</button>
-                    <button type="button" class="is-on" data-amt="20000">20,000</button>
-                    <button type="button" data-amt="50000">50,000</button>
-                    <button type="button" data-amt="100000">100,000</button>
-                  </div>
-                  <div class="mg-app__flowbtns">
-                    <button type="button" class="mg-app__cta" id="mg-confirm">Confirm deposit</button>
-                    <button type="button" class="mg-app__link" id="mg-cancel">Cancel</button>
-                  </div>
-                </div>
-              </section>
-              <section class="mg-app__txcol">
-                <p class="mg-app__h">Transactions</p>
-                <ul class="mg-app__tx" id="mg-tx"></ul>
-              </section>
-            </div>
-            <nav class="mg-app__tabs" aria-hidden="true">
-              <span class="is-on">Home</span><span>Cards</span><span>Settings</span>
-            </nav>
-            <div class="mg-app__toast" id="mg-wtoast" role="status" aria-live="polite"></div>
+          <div class="mg-app mg-app--shot" data-screen="wallet" hidden>
+            <video class="mg-app__shot" autoplay muted loop playsinline preload="metadata" poster="assets/images/kwathupay.webp" width="1280" height="720" aria-label="KwathuPay cards in the brand colours, fanned, tumbling through daylight, and a close-up of the chip and logo" tabindex="-1">
+              <source src="assets/video/kwathupay.mp4" type="video/mp4">
+            </video>
           </div>
 
-          <!-- ============================ 3. Brand studio ============================ -->
-          <div class="mg-app mg-app--brand" data-screen="brand" hidden>
-            <aside class="mg-app__studio" aria-label="Brand studio">
-              <p class="mg-app__h">Brand studio</p>
-              <label class="mg-app__field mg-app__field--col">
-                <span>Your brokerage</span>
-                <input type="text" id="mg-bname" value="Your Brokerage" maxlength="22" autocomplete="off" spellcheck="false">
-              </label>
-              <p class="mg-app__h">Accent</p>
-              <div class="mg-app__swatches" role="group" aria-label="Accent colour">
-                <button type="button" class="is-on" data-accent="#673de6" style="--sw:#673de6" aria-label="Purple"></button>
-                <button type="button" data-accent="#16a34a" style="--sw:#16a34a" aria-label="Green"></button>
-                <button type="button" data-accent="#2563eb" style="--sw:#2563eb" aria-label="Blue"></button>
-                <button type="button" data-accent="#d97706" style="--sw:#d97706" aria-label="Gold"></button>
-                <button type="button" data-accent="#dc2626" style="--sw:#dc2626" aria-label="Red"></button>
+          <!-- ============================ 3. Business OS ============================ -->
+          <div class="mg-app mg-app--bos" data-screen="brand" hidden>
+            <header class="mg-app__bar">
+              <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname">Kwathu Business</span></span>
+              <span class="mg-app__pill">Business OS</span>
+              <span class="mg-app__bal">Chikondi Hardware &middot; <strong>Blantyre</strong></span>
+            </header>
+
+            <div class="mg-app__bos">
+              <div class="mg-app__boshead">
+                <p class="mg-app__bostitle">One operating system for the whole business.</p>
+                <ol class="mg-app__flow" aria-label="How it connects">
+                  <li class="mg-app__flownode" data-node="chat"><span class="mg-app__flowdot" aria-hidden="true"></span>KwathuChat</li>
+                  <li class="mg-app__flownode mg-app__flownode--hub" data-node="os"><span class="mg-app__flowdot" aria-hidden="true"></span>Business OS</li>
+                  <li class="mg-app__flownode" data-node="books"><span class="mg-app__flowdot" aria-hidden="true"></span>Accounting</li>
+                </ol>
               </div>
-              <p class="mg-app__h">Instruments</p>
-              <div class="mg-app__toggles">
-                <label><input type="checkbox" data-inst="equities" checked><span>Equities</span></label>
-                <label><input type="checkbox" data-inst="bonds" checked><span>Bonds</span></label>
-                <label><input type="checkbox" data-inst="funds"><span>Funds</span></label>
+
+              <div class="mg-app__boscards">
+                <article class="mg-app__bcard" data-node="chat" tabindex="0">
+                  <p class="mg-app__bkicker">Super app</p>
+                  <h3 class="mg-app__bh">Sell inside KwathuChat</h3>
+                  <div class="mg-app__bmini mg-app__bmini--chat" aria-hidden="true">
+                    <span class="mg-app__bubble">Do you have 50 kg cement?</span>
+                    <span class="mg-app__bubble mg-app__bubble--biz">Yes &#8212; MWK 18,500. Order &amp; pay here</span>
+                    <span class="mg-app__bubble mg-app__bubble--paid">Paid &middot; MWK 18,500 &middot; KwathuPay</span>
+                  </div>
+                </article>
+
+                <article class="mg-app__bcard mg-app__bcard--os" data-node="os" tabindex="0">
+                  <p class="mg-app__bkicker">Business OS</p>
+                  <h3 class="mg-app__bh">Orders, stock &amp; payments, in one place</h3>
+                  <ul class="mg-app__bstats" aria-hidden="true">
+                    <li><b>142</b><span>orders this week</span></li>
+                    <li><b>MWK 4.2m</b><span>settled</span></li>
+                    <li><b>38</b><span>low-stock alerts</span></li>
+                  </ul>
+                </article>
+
+                <article class="mg-app__bcard" data-node="books" tabindex="0">
+                  <p class="mg-app__bkicker">Accounting</p>
+                  <h3 class="mg-app__bh">Books that write themselves</h3>
+                  <ul class="mg-app__bledger" aria-hidden="true">
+                    <li><span>Sales today</span><b>MWK 612,000</b></li>
+                    <li><span>VAT collected</span><b>MWK 98,000</b></li>
+                    <li><span>Cash on hand</span><b class="is-up">MWK 1.9m</b></li>
+                  </ul>
+                </article>
+
+                <article class="mg-app__bcard mg-app__bcard--wide" data-node="chat" tabindex="0">
+                  <div>
+                    <p class="mg-app__bkicker">Trusted businesses</p>
+                    <h3 class="mg-app__bh">Malawians buy direct from verified businesses</h3>
+                    <p class="mg-app__bp">Registered, reviewed and paid through KwathuPay, so a customer in Mzuzu can buy from a shop in Limbe with confidence.</p>
+                  </div>
+                  <ul class="mg-app__bmerchants" aria-hidden="true">
+                    <li><span class="mg-app__bavatar" style="--av:#673de6">C</span><span>Chikondi Hardware<small>Verified &middot; 4.9</small></span><i class="mg-app__btick"></i></li>
+                    <li><span class="mg-app__bavatar" style="--av:#16a34a">T</span><span>Tiyeni Fresh Foods<small>Verified &middot; 4.8</small></span><i class="mg-app__btick"></i></li>
+                    <li><span class="mg-app__bavatar" style="--av:#2563eb">M</span><span>Mwayi Pharmacy<small>Verified &middot; 5.0</small></span><i class="mg-app__btick"></i></li>
+                  </ul>
+                </article>
               </div>
-              <p class="mg-app__h">Theme</p>
-              <div class="mg-app__seg" role="group" aria-label="Theme">
-                <button type="button" class="is-on" data-theme="dark">Dark</button>
-                <button type="button" data-theme="light">Light</button>
-              </div>
-            </aside>
-            <section class="mg-app__preview" id="mg-preview" aria-label="Branded app preview">
-              <header class="mg-app__bar">
-                <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname" id="mg-pname">Your Brokerage</span></span>
-                <span class="mg-app__pill">White-label</span>
-              </header>
-              <div class="mg-app__pbody">
-                <div class="mg-app__card mg-app__card--sm">
-                  <p class="mg-app__h">Portfolio value</p>
-                  <p class="mg-app__big">MWK 1,284,900</p>
-                  <p class="mg-app__chg is-up">+4.8% this month</p>
-                </div>
-                <div class="mg-app__pinst">
-                  <div class="mg-app__prow" data-inst="equities"><span>Equities</span><span>NBM &middot; FDH &middot; STANDARD</span></div>
-                  <div class="mg-app__prow" data-inst="bonds"><span>Bonds</span><span>RBM T-Bills &middot; 91d &middot; 182d</span></div>
-                  <div class="mg-app__prow" data-inst="funds" hidden><span>Funds</span><span>Money market &middot; Equity fund</span></div>
-                </div>
-                <button type="button" class="mg-app__cta">Start investing</button>
-              </div>
-            </section>
+            </div>
           </div>
 
         </div>
@@ -426,7 +402,7 @@
           <ul class="mg-ft__links">
             <li><a href="#solutions">Investment Platforms</a></li>
             <li><a href="#solutions">Wallets &amp; Payments</a></li>
-            <li><a href="#solutions">Platforms for Institutions</a></li>
+            <li><a href="#solutions">Business &amp; Accounting Software</a></li>
           </ul>
         </div>
         <div class="mg-ft__col">
@@ -455,7 +431,7 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
-<script src="assets/js/showcase.js?v=7"></script>
+<script src="assets/js/showcase.js?v=9"></script>
 <script>
 (function () {
   var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video, .mg-app__shot');
