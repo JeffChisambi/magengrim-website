@@ -361,16 +361,14 @@
 
 /* ============================== 3. Business OS rail ======================= */
 
-/* A black screen with a row of tall white cards, each led in by a purple
-   chevron, that scrolls sideways: arrows, wheel, drag and keyboard all glide
-   it. The card tokens are set on the cards themselves; the screen's own ink
-   is white for the arrows. */
+/* A black screen with a row of black cards drifting left on their own, the
+   way the reference clip runs: title and line at the top of each card, the
+   mark large beneath. The drift pauses under the pointer; the arrows, wheel,
+   drag and keyboard still move it by hand. Everything on a card is white. */
 .mg-app--rail {
   --app-bg: #000000;
   --app-ink: #ffffff;
   --app-line: rgba(255, 255, 255, 0.22);
-  --card-ink: #0d0b1a;
-  --card-muted: rgba(13, 11, 26, 0.62);
   background: var(--app-bg);
 }
 
@@ -406,120 +404,110 @@
   color: #ffffff;
 }
 
-.mg-app .mg-app__railbtn.is-off { opacity: 0.3; pointer-events: none; }
-
-/* the rail */
+/* the rail: no snapping, since it is moving on its own most of the time */
 .mg-app .mg-app__rail {
   flex: 1 1 auto;
   min-height: 0;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 1.6cqw 2.6cqw 2.4cqw;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 2.6cqw;
   scrollbar-width: none;
   cursor: grab;
   outline: none;
+  /* the ends fade into the black, so cards slide in from nothing */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 
 .mg-app .mg-app__rail::-webkit-scrollbar { display: none; }
-.mg-app .mg-app__rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.mg-app .mg-app__rail.is-dragging { cursor: grabbing; }
 .mg-app .mg-app__rail:focus-visible .mg-app__rtrack { outline: 2px solid var(--app-accent); outline-offset: 4px; border-radius: 1cqw; }
 
 .mg-app .mg-app__rtrack {
   display: flex;
-  gap: 1.4cqw;
+  gap: 1.2cqw;
   height: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* the card: a white slab with a soft shadow, chevron on its left edge */
+/* the card */
 .mg-app .mg-app__rcard {
   position: relative;
   flex: 0 0 31cqw;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9cqw;
-  padding: 2cqw 2.2cqw 2cqw 3.4cqw;
-  border-radius: 0.6cqw;
-  background: #ffffff;
-  box-shadow: 0 1.6cqw 3.2cqw -1.4cqw rgba(0, 0, 0, 0.6);
-  text-align: center;
-  scroll-snap-align: start;
+  align-items: flex-start;
+  gap: 0.6cqw;
+  padding: 2cqw 2cqw 2.2cqw;
+  border-radius: 1.4cqw;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(90% 70% at 50% 110%, rgba(103, 61, 230, 0.22) 0%, transparent 60%),
+    linear-gradient(180deg, #17151f 0%, #0b0a12 100%);
+  text-align: left;
   user-select: none;
-  transition: transform 260ms var(--mg-ease), box-shadow 260ms var(--mg-ease);
+  transition: border-color 260ms var(--mg-ease), transform 260ms var(--mg-ease);
 }
 
 .mg-app .mg-app__rcard:hover {
-  transform: translateY(-0.4cqw);
-  box-shadow: 0 2.2cqw 3.8cqw -1.4cqw rgba(103, 61, 230, 0.55);
-}
-
-.mg-app .mg-app__rchev {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 3cqw;
-  height: 6.2cqw;
-  transform: translateY(-50%);
-  background: var(--app-accent);
-  clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%);
-}
-
-.mg-app .mg-app__ricon {
-  display: block;
-  width: 5.2cqw;
-  height: 5.2cqw;
-  margin-bottom: 0.4cqw;
-  color: var(--card-ink);
-  object-fit: contain;
-}
-
-/* the accounting illustration is detailed; a little more room to read it */
-.mg-app .mg-app__ricon--art {
-  width: 6.6cqw;
-  height: 6.6cqw;
-  margin-top: -0.7cqw;
-  margin-bottom: -0.3cqw;
-}
-
-/* the KwathuChat and KwathuPay cards carry their own wordmarks in place of
-   an icon, sat in the same vertical slot */
-.mg-app .mg-app__rlogo {
-  display: block;
-  width: 78%;
-  height: 5.2cqw;
-  margin-bottom: 0.4cqw;
-  object-fit: contain;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-0.3cqw);
 }
 
 .mg-app .mg-app__rtitle {
   margin: 0;
   font-family: var(--mg-display);
-  font-size: 1.02em;
+  font-size: 1.04em;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: -0.015em;
   line-height: 1.2;
-  color: var(--card-ink);
+  color: #ffffff;
 }
 
 .mg-app .mg-app__rtext {
   margin: 0;
-  font-size: 0.84em;
+  font-size: 0.8em;
   line-height: 1.5;
-  color: var(--card-muted);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* the mark sits large in the lower half; every one of them is white */
+.mg-app .mg-app__ricon,
+.mg-app .mg-app__rlogo {
+  order: 10;
+  display: block;
+  margin-top: auto;
+  color: #ffffff;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
+}
+
+.mg-app .mg-app__ricon {
+  width: 8.4cqw;
+  height: 8.4cqw;
+}
+
+.mg-app .mg-app__rlogo {
+  width: 86%;
+  height: 8.4cqw;
+}
+
+/* the supplied SVGs come in their own colours; flattened to white */
+.mg-app img.mg-app__ricon,
+.mg-app img.mg-app__rlogo {
+  filter: brightness(0) invert(1) drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
 }
 
 /* --- Small screens: the app drops its side columns ---------------------- */
 
 @container screen (max-width: 430px) {
-  .mg-app .mg-app__rcard { flex-basis: 46cqw; }
+  .mg-app .mg-app__rcard { flex-basis: 46cqw; padding: 1.6cqw; }
   .mg-app .mg-app__rtext { display: none; }
+  .mg-app .mg-app__ricon { width: 7cqw; height: 7cqw; }
+  .mg-app .mg-app__rlogo { height: 7cqw; }
 }
 
 /* --- Page responsive ---------------------------------------------------- */

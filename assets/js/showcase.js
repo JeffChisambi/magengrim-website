@@ -1,8 +1,8 @@
 /* ==========================================================================
    Magengrim — "What We Build" showcase
    Three tabs on the left drive what the laptop screen shows: a recording
-   of the live Pine site, the KwathuPay card film, and a scrolling rail of
-   cards for the Kwathu business operating system. No dependencies.
+   of the live Pine site, the KwathuPay card film, and a self-scrolling rail
+   of cards for the Kwathu business operating system. No dependencies.
    ========================================================================== */
 
 (function () {
@@ -80,66 +80,98 @@
   // The Wallets & Payments tab plays the KwathuPay card film the same way.
 
   /* ========================================================= 3. business OS */
-  // A rail of cards the visitor can scroll sideways: the arrows glide one card
-  // at a time, the wheel is turned sideways, and a drag works with the mouse.
+  // A rail of cards that drifts left on its own and loops without a seam:
+  // the set is cloned once, and when the scroll passes the first set it is
+  // wound back by exactly one set, which is invisible. The drift pauses under
+  // the pointer or while the rail has focus; arrows, wheel, drag and keyboard
+  // move it by hand and the drift resumes a moment later.
   var railApp = $(".mg-app--rail");
   if (railApp) {
     var rail = $(".mg-app__rail", railApp), track = $(".mg-app__rtrack", railApp);
-    var first = $(".mg-app__rcard", railApp);
-    var stepPx = function () { return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : 200; };
+    var originals = $$(".mg-app__rcard", railApp);
+    originals.forEach(function (c) {
+      var clone = c.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+    var stepPx = function () {
+      return originals[0] ? originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : 200;
+    };
+    var setWidth = function () { return stepPx() * originals.length; };
 
+    function wrap() {
+      var w = setWidth();
+      if (!w) return;
+      if (rail.scrollLeft >= w) rail.scrollLeft -= w;
+      else if (rail.scrollLeft < 0) rail.scrollLeft += w;
+    }
+
+    // --- the drift
+    // The position is kept as a float: some browsers round scrollLeft to
+    // whole pixels, and a sub-pixel step per frame would round away to nothing.
+    var paused = false, holdUntil = 0, last = null, pos = null, SPEED = 28;   // px per second
+    function tick(ts) {
+      if (last === null) last = ts;
+      var dt = Math.min(64, ts - last);
+      last = ts;
+      if (!paused && ts > holdUntil && !railApp.hidden && !document.hidden) {
+        if (pos === null || Math.abs(rail.scrollLeft - pos) > 1.5) pos = rail.scrollLeft;   // moved by hand
+        pos += SPEED * dt / 1000;
+        var w = setWidth();
+        if (w && pos >= w) pos -= w;
+        rail.scrollLeft = pos;
+      }
+      window.requestAnimationFrame(tick);
+    }
+    if (!reduced) window.requestAnimationFrame(tick);
+    function hold(ms) { holdUntil = performance.now() + (ms || 1800); }
+
+    rail.addEventListener("mouseenter", function () { paused = true; });
+    rail.addEventListener("mouseleave", function () { paused = false; });
+    rail.addEventListener("focusin", function () { paused = true; });
+    rail.addEventListener("focusout", function () { paused = false; });
+    rail.addEventListener("scroll", wrap, { passive: true });
+
+    // --- by hand
     $$(".mg-app__railbtn", railApp).forEach(function (b) {
       b.addEventListener("click", function () {
+        hold(2200);
         rail.scrollBy({ left: stepPx() * parseInt(b.getAttribute("data-dir"), 10), behavior: reduced ? "auto" : "smooth" });
       });
     });
     rail.addEventListener("wheel", function (e) {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
-        rail.scrollBy({ left: e.deltaY, behavior: reduced ? "auto" : "smooth" });
+        hold();
+        rail.scrollLeft += e.deltaY;
       }
     }, { passive: false });
     rail.addEventListener("keydown", function (e) {
       var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d) return;
       e.preventDefault();
+      hold(2200);
       rail.scrollBy({ left: stepPx() * d, behavior: reduced ? "auto" : "smooth" });
     });
 
-    var dragX = null, dragS = 0, moved = false;
+    var dragX = null, dragS = 0;
     rail.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse") return;          // touch scrolls natively
-      dragX = e.clientX; dragS = rail.scrollLeft; moved = false;
+      dragX = e.clientX; dragS = rail.scrollLeft;
       rail.classList.add("is-dragging");
     });
     window.addEventListener("pointermove", function (e) {
       if (dragX === null) return;
-      var dx = e.clientX - dragX;
-      if (Math.abs(dx) > 3) moved = true;
-      rail.scrollLeft = dragS - dx;
+      hold();
+      rail.scrollLeft = dragS - (e.clientX - dragX);
     });
     window.addEventListener("pointerup", function () {
       if (dragX === null) return;
       dragX = null;
       rail.classList.remove("is-dragging");
-      if (moved) {                                    // settle on the nearest card
-        var st = stepPx();
-        rail.scrollTo({ left: Math.round(rail.scrollLeft / st) * st, behavior: reduced ? "auto" : "smooth" });
-      }
+      hold();
     });
-
-    // arrows dim at the ends
-    function edges() {
-      var max = rail.scrollWidth - rail.clientWidth - 1;
-      $$(".mg-app__railbtn", railApp).forEach(function (b) {
-        var d = parseInt(b.getAttribute("data-dir"), 10);
-        b.classList.toggle("is-off", d < 0 ? rail.scrollLeft <= 1 : rail.scrollLeft >= max);
-      });
-    }
-    rail.addEventListener("scroll", edges, { passive: true });
-    window.addEventListener("resize", edges);
-    // the screen starts hidden, where it has no width: measure once it shows
-    tabs.forEach(function (t) { t.addEventListener("click", function () { window.setTimeout(edges, 60); }); });
-    edges();
+    rail.addEventListener("touchstart", function () { hold(2500); }, { passive: true });
+    rail.addEventListener("touchmove", function () { hold(2500); }, { passive: true });
   }
 })();
