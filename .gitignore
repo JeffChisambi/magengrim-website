@@ -11,3 +11,6 @@ blender/out/
 # 9.6 MB source recording; the encoded assets/video/pine-site.mp4 is what ships
 assets/images/pinevideo.mp4
 assets/images/pinefixedvideo.mp4
+
+# Blender autosave copies
+*.blend1
