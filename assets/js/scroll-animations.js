@@ -57,6 +57,31 @@
     targets.push(preTagged[p]);
   }
 
+  // The hand-built sections reveal piece by piece rather than as one block:
+  // headings, rows, cards and columns each come up in turn. Siblings stagger
+  // (below). The hero's pieces sit inside its own fade and so reveal on load.
+  var INNER = [
+    [".mg-hero__title, .mg-hero__lede", "up"],
+    [".mg-show__title, .mg-show__note, .mg-show__item", "up"],
+    [".mg-show__device", "zoom"],
+    [".mg-fut__tag, .mg-fut__title, .mg-fut__lede, .mg-fut__actions", "up"],
+    [".mg-faq__head, .mg-faq__list > li, .mg-faq__foot", "up"],
+    [".mg-ft__brand, .mg-ft__col, .mg-ft__bar", "up"],
+    [".mg-ab__head, .mg-ab__card, .mg-ab__note, .mg-ab__meta", "up"],
+    [".mg-fnd__wordmark, .mg-ct__wordmark", "fade"],
+    [".mg-fnd__tagline, .mg-fnd__srtitle, .mg-fnd__person", "up"],
+    [".mg-fnd__photo", "zoom"],
+    [".magengrim-form-row", "up"]
+  ];
+  INNER.forEach(function (rule) {
+    var els = document.querySelectorAll(rule[0]);
+    for (var k = 0; k < els.length; k++) {
+      if (els[k].hasAttribute("data-anim")) continue;
+      els[k].setAttribute("data-anim", rule[1]);
+      targets.push(els[k]);
+    }
+  });
+
   var widgets = document.querySelectorAll(".elementor-widget");
 
   for (var i = 0; i < widgets.length; i++) {
@@ -127,7 +152,7 @@
 
   // Anything already above the fold on load reveals immediately, so the first
   // screen is never blank.
-  window.requestAnimationFrame(function () {
+  function revealAboveFold() {
     targets.forEach(function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.9) {
@@ -135,7 +160,9 @@
         io.unobserve(el);
       }
     });
-  });
+  }
+  revealAboveFold();                                     // now, so the hero never waits
+  window.requestAnimationFrame(revealAboveFold);         // and again once laid out
 
   // Safety net: if observation somehow never fires, show everything.
   window.setTimeout(revealAll, 4000);
