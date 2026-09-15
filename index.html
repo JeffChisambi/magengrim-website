@@ -46,7 +46,7 @@
 <meta name="msapplication-TileImage" content="favicon/favicon.png">
 
 <link rel="stylesheet" href="assets/css/scroll-animations.css">
-<link rel="stylesheet" id="solutions-css" href="assets/css/pages/solutions.css?v=17" media="all">
+<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=2" media="all">
 <link rel="stylesheet" href="assets/css/scroll-animations-extra.css">
 <link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
@@ -147,66 +147,227 @@
 </section>
 				
 
-<section id="solutions" class="mg-sol" data-anim="fade">
-  <div class="mg-sol__inner">
+<section id="solutions" class="mg-show" data-anim="fade">
+  <div class="mg-show__inner">
 
-    <div class="mg-sol__head">
-      <h2 class="mg-sol__title">
-        What We Build
-        <svg class="mg-sol__titlemark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg>
-      </h2>
+    <div class="mg-show__copy">
+      <h2 class="mg-show__title">What We Build <svg class="mg-show__mark" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="19"></line><polyline points="6 13 12 19 18 13"></polyline></svg></h2>
+      <p class="mg-show__note">Finance and investment platforms, designed and run on the continent. Pick one to try it on the screen.</p>
 
-      <div class="mg-sol__meta">
-        <p class="mg-sol__note">Finance and investment platforms, designed and run on the continent.</p>
-        <a class="mg-sol__pill" href="pages/about-us.html">
-          <span>About Us</span>
-          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="mg-sol__body">
-      <div class="mg-sol__viewport">
-        <ul class="mg-sol__track">
-      <li class="mg-sol__item">
-        <article class="mg-sol__card mg-sol__card--feature">
-        <div class="mg-sol__media">
-          <img src="assets/images/sol-infra.webp" alt="" width="469" height="620" loading="lazy" decoding="async">
-          <p class="mg-sol__mediacap">Pine &#8212;<br>invest on the MSE</p>
-        </div>
-          <h3 class="mg-sol__cardtitle">Investment Platforms</h3>
-          <hr class="mg-sol__rule">
-          <p class="mg-sol__cardtext">Retail investing made simple. Pine lets anyone buy and sell shares on the Malawi Stock Exchange from their phone &#8212; live market data, portfolio tracking and in-app deposits and withdrawals, all in one place.</p>
-          <div class="mg-sol__actions">
-            <a class="mg-sol__go" href="pages/contact-us.html" aria-label="Talk to us about investment platforms"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
-            <a class="mg-sol__live" href="https://investpine.online/" target="_blank" rel="noopener noreferrer">
-              <span>See it live &#8212; investpine.online</span>
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg>
-            </a>
+      <ul class="mg-show__tabs" role="tablist" aria-label="What we build">
+        <li class="mg-show__item">
+          <button class="mg-show__tab" id="show-tab-invest" role="tab" type="button"
+                  aria-selected="true" aria-controls="show-panel-invest" tabindex="0" data-show="invest">
+            <span class="mg-show__num">01</span>
+            <span class="mg-show__tabtitle">Investment Platforms</span>
+          </button>
+          <div class="mg-show__body" id="show-panel-invest" role="tabpanel" aria-labelledby="show-tab-invest">
+            <p class="mg-show__text">Retail investing made simple. Pine lets anyone buy and sell shares on the Malawi Stock Exchange from their phone &#8212; live market data, portfolio tracking and in-app deposits and withdrawals, all in one place.</p>
+            <div class="mg-show__actions">
+              <a class="mg-show__go" href="pages/contact-us.html" aria-label="Talk to us about investment platforms"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+              <a class="mg-show__live" href="https://investpine.online/" target="_blank" rel="noopener noreferrer"><span>See it live &#8212; investpine.online</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+            </div>
           </div>
-        </article>
-      </li>
-      <li class="mg-sol__item">
-        <article class="mg-sol__card">
-          <h3 class="mg-sol__cardtitle">Wallets &amp; Payments</h3>
-          <hr class="mg-sol__rule">
-          <p class="mg-sol__cardtext">Digital wallets and payment rails that move money the way Africa already does &#8212; mobile money, cards and bank transfers &#8212; built into every platform we ship, so funding an account takes seconds.</p>
-          <a class="mg-sol__go" href="pages/contact-us.html" aria-label="Talk to us about wallets and payments"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
-        </article>
-      </li>
-      <li class="mg-sol__item">
-        <article class="mg-sol__card">
-          <h3 class="mg-sol__cardtitle">Platforms for Institutions</h3>
-          <hr class="mg-sol__rule">
-          <p class="mg-sol__cardtext">Branded investment and trading platforms for brokerages, banks and asset managers &#8212; dedicated infrastructure, web and mobile apps, hosted, monitored and maintained by our engineering team.</p>
-          <a class="mg-sol__go" href="pages/contact-us.html" aria-label="Talk to us about platforms for institutions"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
-        </article>
-      </li>
-        </ul>
-      </div>
-
+        </li>
+        <li class="mg-show__item">
+          <button class="mg-show__tab" id="show-tab-wallet" role="tab" type="button"
+                  aria-selected="false" aria-controls="show-panel-wallet" tabindex="-1" data-show="wallet">
+            <span class="mg-show__num">02</span>
+            <span class="mg-show__tabtitle">Wallets &amp; Payments</span>
+          </button>
+          <div class="mg-show__body" id="show-panel-wallet" role="tabpanel" aria-labelledby="show-tab-wallet" hidden>
+            <p class="mg-show__text">Digital wallets and payment rails that move money the way Africa already does &#8212; mobile money, cards and bank transfers &#8212; built into every platform we ship, so funding an account takes seconds.</p>
+            <div class="mg-show__actions">
+              <a class="mg-show__go" href="pages/contact-us.html" aria-label="Talk to us about wallets and payments"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="mg-show__item">
+          <button class="mg-show__tab" id="show-tab-brand" role="tab" type="button"
+                  aria-selected="false" aria-controls="show-panel-brand" tabindex="-1" data-show="brand">
+            <span class="mg-show__num">03</span>
+            <span class="mg-show__tabtitle">Platforms for Institutions</span>
+          </button>
+          <div class="mg-show__body" id="show-panel-brand" role="tabpanel" aria-labelledby="show-tab-brand" hidden>
+            <p class="mg-show__text">Branded investment and trading platforms for brokerages, banks and asset managers &#8212; dedicated infrastructure, web and mobile apps, hosted, monitored and maintained by our engineering team.</p>
+            <div class="mg-show__actions">
+              <a class="mg-show__go" href="pages/contact-us.html" aria-label="Talk to us about platforms for institutions"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+            </div>
+          </div>
+        </li>
+      </ul>
     </div>
 
+    <div class="mg-show__stage">
+      <div class="mg-show__device">
+        <div class="mg-show__screen" role="region" aria-label="Interactive product demo. The figures shown are illustrative.">
+
+          <!-- ============================ 1. Invest (Pine) ============================ -->
+          <div class="mg-app mg-app--invest" data-screen="invest">
+            <header class="mg-app__bar">
+              <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname">Pine</span></span>
+              <span class="mg-app__pill"><span class="mg-app__dot" aria-hidden="true"></span>MSE &middot; Demo</span>
+              <span class="mg-app__bal">Cash <strong>MWK 248,500</strong></span>
+            </header>
+            <div class="mg-app__main">
+              <aside class="mg-app__list" aria-label="Watchlist">
+                <p class="mg-app__h">Watchlist</p>
+                <ul class="mg-app__stocks" id="mg-stocks"></ul>
+              </aside>
+              <section class="mg-app__chart" aria-live="polite">
+                <div class="mg-app__chartHead">
+                  <div>
+                    <p class="mg-app__sym" id="mg-sym">NBM</p>
+                    <p class="mg-app__name" id="mg-name">National Bank of Malawi</p>
+                  </div>
+                  <div class="mg-app__price">
+                    <p class="mg-app__px" id="mg-px">MWK 1,940.00</p>
+                    <p class="mg-app__chg is-up" id="mg-chg">+2.14%</p>
+                  </div>
+                </div>
+                <div class="mg-app__ranges" role="group" aria-label="Range">
+                  <button type="button" class="is-on" data-range="1D">1D</button>
+                  <button type="button" data-range="1W">1W</button>
+                  <button type="button" data-range="1M">1M</button>
+                  <button type="button" data-range="1Y">1Y</button>
+                </div>
+                <svg class="mg-app__svg" id="mg-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mg-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="var(--app-accent)" stop-opacity="0.32"></stop>
+                      <stop offset="1" stop-color="var(--app-accent)" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path id="mg-area" fill="url(#mg-fill)" d=""></path>
+                  <path id="mg-line" fill="none" stroke="var(--app-accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" d=""></path>
+                </svg>
+              </section>
+              <aside class="mg-app__ticket" aria-label="Order ticket">
+                <div class="mg-app__seg" role="group" aria-label="Side">
+                  <button type="button" class="is-on" data-side="buy">Buy</button>
+                  <button type="button" data-side="sell">Sell</button>
+                </div>
+                <label class="mg-app__field">
+                  <span>Quantity</span>
+                  <span class="mg-app__stepper">
+                    <button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button>
+                    <output id="mg-qty">10</output>
+                    <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+                  </span>
+                </label>
+                <div class="mg-app__row"><span>Price</span><span id="mg-tpx">MWK 1,940.00</span></div>
+                <div class="mg-app__row mg-app__row--total"><span>Total</span><span id="mg-total">MWK 19,400.00</span></div>
+                <button type="button" class="mg-app__cta" id="mg-place">Buy NBM</button>
+                <p class="mg-app__h mg-app__h--orders">Recent orders</p>
+                <ul class="mg-app__orders" id="mg-orders"><li class="mg-app__empty">No orders yet</li></ul>
+              </aside>
+            </div>
+            <nav class="mg-app__tabs" aria-hidden="true">
+              <span class="is-on">Home</span><span>Market</span><span>Portfolio</span><span>News</span>
+            </nav>
+            <div class="mg-app__toast" id="mg-toast" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- ============================ 2. Wallet ============================ -->
+          <div class="mg-app mg-app--wallet" data-screen="wallet" hidden>
+            <header class="mg-app__bar">
+              <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname">Pine Wallet</span></span>
+              <span class="mg-app__pill"><span class="mg-app__dot" aria-hidden="true"></span>Demo</span>
+              <span class="mg-app__bal">Hi, Jeffrey</span>
+            </header>
+            <div class="mg-app__main mg-app__main--wallet">
+              <section class="mg-app__walletcol">
+                <div class="mg-app__card">
+                  <p class="mg-app__h">Available balance</p>
+                  <p class="mg-app__big" id="mg-wbal" data-value="248500">MWK 248,500.00</p>
+                  <div class="mg-app__wbtns">
+                    <button type="button" class="mg-app__cta" data-flow="deposit">Deposit</button>
+                    <button type="button" class="mg-app__cta mg-app__cta--ghost" data-flow="withdraw">Withdraw</button>
+                  </div>
+                </div>
+                <div class="mg-app__flow" id="mg-flow" hidden>
+                  <p class="mg-app__h" id="mg-flowTitle">Deposit</p>
+                  <div class="mg-app__methods" role="group" aria-label="Method">
+                    <button type="button" class="is-on" data-method="Airtel Money">Mobile money</button>
+                    <button type="button" data-method="Visa card">Card</button>
+                    <button type="button" data-method="Bank transfer">Bank</button>
+                  </div>
+                  <div class="mg-app__amounts" role="group" aria-label="Amount">
+                    <button type="button" data-amt="5000">5,000</button>
+                    <button type="button" class="is-on" data-amt="20000">20,000</button>
+                    <button type="button" data-amt="50000">50,000</button>
+                    <button type="button" data-amt="100000">100,000</button>
+                  </div>
+                  <div class="mg-app__flowbtns">
+                    <button type="button" class="mg-app__cta" id="mg-confirm">Confirm deposit</button>
+                    <button type="button" class="mg-app__link" id="mg-cancel">Cancel</button>
+                  </div>
+                </div>
+              </section>
+              <section class="mg-app__txcol">
+                <p class="mg-app__h">Transactions</p>
+                <ul class="mg-app__tx" id="mg-tx"></ul>
+              </section>
+            </div>
+            <nav class="mg-app__tabs" aria-hidden="true">
+              <span class="is-on">Home</span><span>Cards</span><span>Settings</span>
+            </nav>
+            <div class="mg-app__toast" id="mg-wtoast" role="status" aria-live="polite"></div>
+          </div>
+
+          <!-- ============================ 3. Brand studio ============================ -->
+          <div class="mg-app mg-app--brand" data-screen="brand" hidden>
+            <aside class="mg-app__studio" aria-label="Brand studio">
+              <p class="mg-app__h">Brand studio</p>
+              <label class="mg-app__field mg-app__field--col">
+                <span>Your brokerage</span>
+                <input type="text" id="mg-bname" value="Your Brokerage" maxlength="22" autocomplete="off" spellcheck="false">
+              </label>
+              <p class="mg-app__h">Accent</p>
+              <div class="mg-app__swatches" role="group" aria-label="Accent colour">
+                <button type="button" class="is-on" data-accent="#673de6" style="--sw:#673de6" aria-label="Purple"></button>
+                <button type="button" data-accent="#16a34a" style="--sw:#16a34a" aria-label="Green"></button>
+                <button type="button" data-accent="#2563eb" style="--sw:#2563eb" aria-label="Blue"></button>
+                <button type="button" data-accent="#d97706" style="--sw:#d97706" aria-label="Gold"></button>
+                <button type="button" data-accent="#dc2626" style="--sw:#dc2626" aria-label="Red"></button>
+              </div>
+              <p class="mg-app__h">Instruments</p>
+              <div class="mg-app__toggles">
+                <label><input type="checkbox" data-inst="equities" checked><span>Equities</span></label>
+                <label><input type="checkbox" data-inst="bonds" checked><span>Bonds</span></label>
+                <label><input type="checkbox" data-inst="funds"><span>Funds</span></label>
+              </div>
+              <p class="mg-app__h">Theme</p>
+              <div class="mg-app__seg" role="group" aria-label="Theme">
+                <button type="button" class="is-on" data-theme="dark">Dark</button>
+                <button type="button" data-theme="light">Light</button>
+              </div>
+            </aside>
+            <section class="mg-app__preview" id="mg-preview" aria-label="Branded app preview">
+              <header class="mg-app__bar">
+                <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname" id="mg-pname">Your Brokerage</span></span>
+                <span class="mg-app__pill">White-label</span>
+              </header>
+              <div class="mg-app__pbody">
+                <div class="mg-app__card mg-app__card--sm">
+                  <p class="mg-app__h">Portfolio value</p>
+                  <p class="mg-app__big">MWK 1,284,900</p>
+                  <p class="mg-app__chg is-up">+4.8% this month</p>
+                </div>
+                <div class="mg-app__pinst">
+                  <div class="mg-app__prow" data-inst="equities"><span>Equities</span><span>NBM &middot; FDH &middot; STANDARD</span></div>
+                  <div class="mg-app__prow" data-inst="bonds"><span>Bonds</span><span>RBM T-Bills &middot; 91d &middot; 182d</span></div>
+                  <div class="mg-app__prow" data-inst="funds" hidden><span>Funds</span><span>Money market &middot; Equity fund</span></div>
+                </div>
+                <button type="button" class="mg-app__cta">Start investing</button>
+              </div>
+            </section>
+          </div>
+
+        </div>
+        <img class="mg-show__frame" src="assets/images/laptop-frame.webp" alt="" width="1421" height="1107" loading="eager" decoding="async">
+      </div>
+    </div>
 
   </div>
 </section>
@@ -352,6 +513,7 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
+<script src="assets/js/showcase.js?v=3"></script>
 <script>
 (function () {
   var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video');
