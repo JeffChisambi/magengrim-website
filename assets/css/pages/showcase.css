@@ -361,14 +361,16 @@
 
 /* ============================== 3. Business OS rail ======================= */
 
-/* A white screen with a row of tall cards, each led in by a purple chevron,
-   that scrolls sideways: arrows, wheel, drag and keyboard all glide it. */
+/* A black screen with a row of tall white cards, each led in by a purple
+   chevron, that scrolls sideways: arrows, wheel, drag and keyboard all glide
+   it. The card tokens are set on the cards themselves; the screen's own ink
+   is white for the arrows. */
 .mg-app--rail {
-  --app-bg: #ffffff;
-  --app-ink: #0d0b1a;
-  --app-muted: rgba(13, 11, 26, 0.62);
-  --app-faint: rgba(13, 11, 26, 0.42);
-  --app-line: rgba(13, 11, 26, 0.09);
+  --app-bg: #000000;
+  --app-ink: #ffffff;
+  --app-line: rgba(255, 255, 255, 0.22);
+  --card-ink: #0d0b1a;
+  --card-muted: rgba(13, 11, 26, 0.62);
   background: var(--app-bg);
 }
 
@@ -445,9 +447,7 @@
   padding: 2cqw 2.2cqw 2cqw 3.4cqw;
   border-radius: 0.6cqw;
   background: #ffffff;
-  box-shadow:
-    0 0.2cqw 0.6cqw rgba(13, 11, 26, 0.05),
-    0 1.6cqw 3.2cqw -1.4cqw rgba(13, 11, 26, 0.18);
+  box-shadow: 0 1.6cqw 3.2cqw -1.4cqw rgba(0, 0, 0, 0.6);
   text-align: center;
   scroll-snap-align: start;
   user-select: none;
@@ -456,9 +456,7 @@
 
 .mg-app .mg-app__rcard:hover {
   transform: translateY(-0.4cqw);
-  box-shadow:
-    0 0.2cqw 0.6cqw rgba(13, 11, 26, 0.05),
-    0 2.2cqw 3.8cqw -1.4cqw rgba(103, 61, 230, 0.32);
+  box-shadow: 0 2.2cqw 3.8cqw -1.4cqw rgba(103, 61, 230, 0.55);
 }
 
 .mg-app .mg-app__rchev {
@@ -477,7 +475,7 @@
   width: 5.2cqw;
   height: 5.2cqw;
   margin-bottom: 0.4cqw;
-  color: var(--app-ink);
+  color: var(--card-ink);
   object-fit: contain;
 }
 
@@ -507,14 +505,14 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1.2;
-  color: var(--app-ink);
+  color: var(--card-ink);
 }
 
 .mg-app .mg-app__rtext {
   margin: 0;
   font-size: 0.84em;
   line-height: 1.5;
-  color: var(--app-muted);
+  color: var(--card-muted);
 }
 
 /* --- Small screens: the app drops its side columns ---------------------- */
