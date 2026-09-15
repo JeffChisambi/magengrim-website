@@ -34,7 +34,12 @@ html.mg-js [data-anim].is-visible {
 }
 
 /* Whole bands dim as they leave the viewport; the script sets --mg-band
-   from how much of each is still on screen. */
+   from how much of each is still on screen. They dim towards black: the
+   page ground behind them is black, so that is what shows through. */
+html.mg-js body {
+  background-color: #000000;
+}
+
 html.mg-js .mg-hero,
 html.mg-js .mg-show,
 html.mg-js .mg-fut,
