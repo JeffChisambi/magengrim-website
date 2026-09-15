@@ -1,7 +1,7 @@
 /* ==========================================================================
    Magengrim — footer
-   A dark band closing every page: the brand set oversized and barely lifted
-   off its own ground, then the brand block and link columns beneath it.
+   A dark band closing every page: the brand block and link columns over the
+   same render the "future of finance" band carries.
    Scoped under .mg-ft because the theme styles `a`, `h3` and lists globally.
    ========================================================================== */
 
@@ -9,7 +9,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(44px, 5vw, 72px) 0 clamp(26px, 3vw, 38px);
+  padding: clamp(48px, 6vw, 84px) 0 clamp(26px, 3vw, 38px);
   background: #09080f;
   color: #ffffff;
 }
@@ -55,37 +55,6 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 20px;
-}
-
-/* --- Wordmark ----------------------------------------------------------- */
-
-/* Set almost the colour of its own ground, so it reads as a surface the light
-   catches rather than as a heading. Wider than the viewport and cropped at
-   both edges by the section's overflow. */
-.mg-ft .mg-ft__wordmark {
-  margin: 0 0 clamp(34px, 4.5vw, 68px);
-  font-family: var(--mg-display);
-  font-size: 17vw;
-  font-weight: 600;
-  line-height: 0.82;
-  letter-spacing: -0.045em;
-  text-align: center;
-  white-space: nowrap;
-  user-select: none;
-
-  /* A soft vertical sheen plus a hairline highlight along the top edge is
-     what gives it the moulded look; flat #14121f would just read as muddy. */
-  background: linear-gradient(
-    176deg,
-    #26232e 0%,
-    #17151f 42%,
-    #100e17 72%,
-    #0c0b12 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* --- Grid --------------------------------------------------------------- */
