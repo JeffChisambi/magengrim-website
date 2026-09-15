@@ -495,10 +495,20 @@
 }
 
 .mg-app .mg-app__ricon {
+  display: block;
   width: 5.2cqw;
   height: 5.2cqw;
   margin-bottom: 0.4cqw;
   color: var(--app-ink);
+  object-fit: contain;
+}
+
+/* the accounting illustration is detailed; a little more room to read it */
+.mg-app .mg-app__ricon--art {
+  width: 6.6cqw;
+  height: 6.6cqw;
+  margin-top: -0.7cqw;
+  margin-bottom: -0.3cqw;
 }
 
 /* the KwathuChat and KwathuPay cards carry their own wordmarks in place of
