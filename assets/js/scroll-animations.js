@@ -64,7 +64,7 @@
     [".mg-hero__title, .mg-hero__lede", "up"],
     [".mg-show__title, .mg-show__note, .mg-show__item", "up"],
     [".mg-show__device", "zoom"],
-    [".mg-fut__tag, .mg-fut__title, .mg-fut__lede, .mg-fut__actions", "up"],
+    [".mg-fut__title, .mg-fut__lede, .mg-fut__actions", "up"],
     [".mg-faq__head, .mg-faq__list > li, .mg-faq__foot", "up"],
     [".mg-ft__brand, .mg-ft__col, .mg-ft__bar", "up"],
     [".mg-ab__head, .mg-ab__card, .mg-ab__note, .mg-ab__meta", "up"],
