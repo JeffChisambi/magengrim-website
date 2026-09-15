@@ -33,6 +33,20 @@ html.mg-js [data-anim].is-visible {
   transition-delay: var(--mg-delay, 0ms);
 }
 
+/* Whole bands dim as they leave the viewport; the script sets --mg-band
+   from how much of each is still on screen. */
+html.mg-js .mg-hero,
+html.mg-js .mg-show,
+html.mg-js .mg-fut,
+html.mg-js .mg-faq,
+html.mg-js .mg-ft,
+html.mg-js .mg-ab,
+html.mg-js .mg-fnd,
+html.mg-js .mg-ct,
+html.mg-js .mg-hero[data-anim].is-visible {   /* the hero also carries its own reveal */
+  opacity: var(--mg-band, 1);
+}
+
 /* Images settle in with a whisper of scale rather than a slide. */
 .elementor-widget-image img[data-anim] {
   transform: scale(1.02);
@@ -197,7 +211,15 @@ select:focus {
 
 @media (prefers-reduced-motion: reduce) {
   [data-anim],
-  [data-anim].is-visible {
+  [data-anim].is-visible,
+  html.mg-js .mg-hero,
+  html.mg-js .mg-show,
+  html.mg-js .mg-fut,
+  html.mg-js .mg-faq,
+  html.mg-js .mg-ft,
+  html.mg-js .mg-ab,
+  html.mg-js .mg-fnd,
+  html.mg-js .mg-ct {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

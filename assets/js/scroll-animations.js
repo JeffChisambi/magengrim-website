@@ -168,7 +168,37 @@
   revealAboveFold();
   window.requestAnimationFrame(revealAboveFold);
 
-  /* --- 4. Smooth in-page anchors ---------------------------------------- */
+  /* --- 4. Sections fade as they leave --------------------------------- */
+
+  // Whole sections dim in proportion to how much of them has left the
+  // viewport, top or bottom, so the page reads as one band at a time.
+  var SECTIONS = ".mg-hero, .mg-show, .mg-fut, .mg-faq, .mg-ft, .mg-ab, .mg-fnd, .mg-ct";
+  var bands = Array.prototype.slice.call(document.querySelectorAll(SECTIONS));
+  if (bands.length) {
+    var ticking = false;
+    function fadeBands() {
+      ticking = false;
+      var vh = window.innerHeight;
+      bands.forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        var seen = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+        var span = Math.min(r.height, vh * 0.7);         // a tall band counts as fully seen sooner
+        var k = span > 0 ? Math.max(0, Math.min(1, seen / span)) : 1;
+        k = k * k * (3 - 2 * k);                          // smoothstep
+        b.style.setProperty("--mg-band", (0.08 + 0.92 * k).toFixed(3));
+      });
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(fadeBands);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    fadeBands();
+  }
+
+  /* --- 5. Smooth in-page anchors ---------------------------------------- */
 
   document.addEventListener("click", function (e) {
     var link = e.target.closest('a[href^="#"]');
