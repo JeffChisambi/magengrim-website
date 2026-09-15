@@ -46,7 +46,7 @@
 <meta name="msapplication-TileImage" content="favicon/favicon.png">
 
 <link rel="stylesheet" href="assets/css/scroll-animations.css">
-<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=2" media="all">
+<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=3" media="all">
 <link rel="stylesheet" href="assets/css/scroll-animations-extra.css">
 <link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
@@ -203,69 +203,8 @@
         <div class="mg-show__screen" role="region" aria-label="Interactive product demo. The figures shown are illustrative.">
 
           <!-- ============================ 1. Invest (Pine) ============================ -->
-          <div class="mg-app mg-app--invest" data-screen="invest">
-            <header class="mg-app__bar">
-              <span class="mg-app__brand"><span class="mg-app__logo" aria-hidden="true"></span><span class="mg-app__brandname">Pine</span></span>
-              <span class="mg-app__pill"><span class="mg-app__dot" aria-hidden="true"></span>MSE &middot; Demo</span>
-              <span class="mg-app__bal">Cash <strong>MWK 248,500</strong></span>
-            </header>
-            <div class="mg-app__main">
-              <aside class="mg-app__list" aria-label="Watchlist">
-                <p class="mg-app__h">Watchlist</p>
-                <ul class="mg-app__stocks" id="mg-stocks"></ul>
-              </aside>
-              <section class="mg-app__chart" aria-live="polite">
-                <div class="mg-app__chartHead">
-                  <div>
-                    <p class="mg-app__sym" id="mg-sym">NBM</p>
-                    <p class="mg-app__name" id="mg-name">National Bank of Malawi</p>
-                  </div>
-                  <div class="mg-app__price">
-                    <p class="mg-app__px" id="mg-px">MWK 1,940.00</p>
-                    <p class="mg-app__chg is-up" id="mg-chg">+2.14%</p>
-                  </div>
-                </div>
-                <div class="mg-app__ranges" role="group" aria-label="Range">
-                  <button type="button" class="is-on" data-range="1D">1D</button>
-                  <button type="button" data-range="1W">1W</button>
-                  <button type="button" data-range="1M">1M</button>
-                  <button type="button" data-range="1Y">1Y</button>
-                </div>
-                <svg class="mg-app__svg" id="mg-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="mg-fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stop-color="var(--app-accent)" stop-opacity="0.32"></stop>
-                      <stop offset="1" stop-color="var(--app-accent)" stop-opacity="0"></stop>
-                    </linearGradient>
-                  </defs>
-                  <path id="mg-area" fill="url(#mg-fill)" d=""></path>
-                  <path id="mg-line" fill="none" stroke="var(--app-accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" d=""></path>
-                </svg>
-              </section>
-              <aside class="mg-app__ticket" aria-label="Order ticket">
-                <div class="mg-app__seg" role="group" aria-label="Side">
-                  <button type="button" class="is-on" data-side="buy">Buy</button>
-                  <button type="button" data-side="sell">Sell</button>
-                </div>
-                <label class="mg-app__field">
-                  <span>Quantity</span>
-                  <span class="mg-app__stepper">
-                    <button type="button" data-step="-1" aria-label="Decrease quantity">&minus;</button>
-                    <output id="mg-qty">10</output>
-                    <button type="button" data-step="1" aria-label="Increase quantity">+</button>
-                  </span>
-                </label>
-                <div class="mg-app__row"><span>Price</span><span id="mg-tpx">MWK 1,940.00</span></div>
-                <div class="mg-app__row mg-app__row--total"><span>Total</span><span id="mg-total">MWK 19,400.00</span></div>
-                <button type="button" class="mg-app__cta" id="mg-place">Buy NBM</button>
-                <p class="mg-app__h mg-app__h--orders">Recent orders</p>
-                <ul class="mg-app__orders" id="mg-orders"><li class="mg-app__empty">No orders yet</li></ul>
-              </aside>
-            </div>
-            <nav class="mg-app__tabs" aria-hidden="true">
-              <span class="is-on">Home</span><span>Market</span><span>Portfolio</span><span>News</span>
-            </nav>
-            <div class="mg-app__toast" id="mg-toast" role="status" aria-live="polite"></div>
+          <div class="mg-app mg-app--shot" data-screen="invest">
+            <img class="mg-app__shot" src="assets/images/pine-site.webp" alt="The Pine website: the easiest way to invest, with Google Play and App Store download buttons" width="1500" height="712" loading="eager" decoding="async">
           </div>
 
           <!-- ============================ 2. Wallet ============================ -->
@@ -513,7 +452,7 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
-<script src="assets/js/showcase.js?v=3"></script>
+<script src="assets/js/showcase.js?v=4"></script>
 <script>
 (function () {
   var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video');

@@ -486,225 +486,30 @@
   font-size: 0.9em;
 }
 
-/* ============================== 1. Invest ================================= */
+/* ============================== 1. Invest: screenshot ===================== */
 
+/* The live Pine site, fitted to the screen's width and pinned to the top so
+   the nav, headline and store buttons all survive; the screenshot is wider
+   than the screen, so the sliver beneath it continues in the image's own
+   bottom tone rather than showing a hard edge. */
+.mg-app--shot {
+  background: #323222;
+}
+
+.mg-app .mg-app__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* the wallet still needs the two-column main; this is what it inherits */
 .mg-app .mg-app__main {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: 26cqw minmax(0, 1fr) 24cqw;
 }
-
-.mg-app .mg-app__list,
-.mg-app .mg-app__ticket {
-  padding: 1.6cqw;
-  overflow: hidden;
-}
-
-.mg-app .mg-app__list {
-  border-right: 1px solid var(--app-line);
-}
-
-.mg-app .mg-app__ticket {
-  border-left: 1px solid var(--app-line);
-  display: flex;
-  flex-direction: column;
-  gap: 1cqw;
-}
-
-.mg-app .mg-app__stocks {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mg-app .mg-app__stock {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.2cqw 1cqw;
-  width: 100%;
-  padding: 0.9cqw 1cqw;
-  border-radius: 0.9cqw;
-  text-align: left;
-  transition: background-color 180ms var(--mg-ease);
-}
-
-.mg-app .mg-app__stock:hover,
-.mg-app .mg-app__stock:focus-visible {
-  background: rgba(255, 255, 255, 0.05);
-  color: inherit;
-}
-
-.mg-app .mg-app__stock.is-on {
-  background: color-mix(in srgb, var(--app-accent) 22%, transparent);
-}
-
-.mg-app .mg-app__stock b {
-  font-weight: 600;
-}
-
-.mg-app .mg-app__stock small {
-  grid-column: 1;
-  font-size: 0.8em;
-  color: var(--app-faint);
-}
-
-.mg-app .mg-app__stock .mg-app__chg {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  font-size: 0.9em;
-}
-
-.mg-app .mg-app__chart {
-  display: flex;
-  flex-direction: column;
-  padding: 1.6cqw 2cqw 1.2cqw;
-  min-width: 0;
-}
-
-.mg-app .mg-app__chartHead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1cqw;
-}
-
-.mg-app .mg-app__sym {
-  margin: 0;
-  font-family: var(--mg-display);
-  font-size: 1.5em;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.mg-app .mg-app__name {
-  margin: 0;
-  font-size: 0.85em;
-  color: var(--app-muted);
-}
-
-.mg-app .mg-app__price { text-align: right; }
-
-.mg-app .mg-app__px {
-  margin: 0;
-  font-family: var(--mg-display);
-  font-size: 1.3em;
-  font-weight: 600;
-}
-
-.mg-app .mg-app__ranges {
-  display: flex;
-  gap: 0.4cqw;
-  margin: 1.2cqw 0 0.6cqw;
-}
-
-.mg-app .mg-app__ranges button {
-  padding: 0.5cqw 1cqw;
-  border-radius: 999px;
-  font-size: 0.82em;
-  color: var(--app-faint);
-}
-
-.mg-app .mg-app__ranges button.is-on {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--app-ink);
-}
-
-.mg-app .mg-app__svg {
-  flex: 1 1 auto;
-  width: 100%;
-  min-height: 0;
-  height: 100%;
-}
-
-.mg-app .mg-app__svg #mg-line {
-  transition: d 420ms var(--mg-ease);
-}
-
-.mg-app .mg-app__field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1cqw;
-  font-size: 0.9em;
-  color: var(--app-muted);
-}
-
-.mg-app .mg-app__field--col {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.6cqw;
-}
-
-.mg-app .mg-app__field input[type="text"] {
-  width: 100%;
-  padding: 0.9cqw 1.1cqw;
-  border: 1px solid var(--app-line);
-  border-radius: 0.8cqw;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--app-ink);
-  cursor: text;
-}
-
-.mg-app .mg-app__stepper {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--app-line);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.mg-app .mg-app__stepper button {
-  width: 2.6cqw;
-  height: 2.6cqw;
-  font-size: 1.1em;
-  color: var(--app-ink);
-}
-
-.mg-app .mg-app__stepper button:hover { background: rgba(255, 255, 255, 0.08); color: var(--app-ink); }
-
-.mg-app .mg-app__stepper output {
-  min-width: 3cqw;
-  text-align: center;
-  font-weight: 600;
-  color: var(--app-ink);
-}
-
-.mg-app .mg-app__row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9em;
-  color: var(--app-muted);
-}
-
-.mg-app .mg-app__row--total {
-  padding-top: 0.8cqw;
-  border-top: 1px solid var(--app-line);
-  color: var(--app-ink);
-  font-weight: 600;
-}
-
-.mg-app .mg-app__h--orders { margin-top: 0.6cqw; }
-
-.mg-app .mg-app__orders {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.84em;
-  overflow: hidden;
-}
-
-.mg-app .mg-app__orders li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1cqw;
-  padding: 0.5cqw 0;
-  color: var(--app-muted);
-  animation: mgAppIn 320ms var(--mg-ease) both;
-}
-
-.mg-app .mg-app__orders li b { color: var(--app-ink); font-weight: 500; }
 
 /* ============================== 2. Wallet ================================= */
 
@@ -966,29 +771,9 @@
 /* --- Small screens: the app drops its side columns ---------------------- */
 
 @container screen (max-width: 430px) {
-  .mg-app .mg-app__main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mg-app .mg-app__list,
-  .mg-app .mg-app__ticket .mg-app__h--orders,
-  .mg-app .mg-app__ticket .mg-app__orders,
   .mg-app .mg-app__bal {
     display: none;
   }
-
-  .mg-app .mg-app__ticket {
-    border-left: 0;
-    border-top: 1px solid var(--app-line);
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .mg-app .mg-app__ticket .mg-app__seg { flex: 1 1 40%; }
-  .mg-app .mg-app__ticket .mg-app__field { flex: 1 1 50%; }
-  .mg-app .mg-app__ticket .mg-app__row { display: none; }
-  .mg-app .mg-app__ticket .mg-app__cta { flex: 1 1 100%; }
 
   .mg-app .mg-app__main--wallet {
     grid-template-columns: minmax(0, 1fr);
@@ -1017,14 +802,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mg-app.is-entering,
-  .mg-app .mg-app__orders li,
   .mg-app .mg-app__tx li,
   .mg-app .mg-app__flow,
   .mg-app .mg-app__prow {
     animation: none;
   }
 
-  .mg-app .mg-app__svg #mg-line,
   .mg-show .mg-show__tab,
   .mg-show .mg-show__tab::after,
   .mg-app .mg-app__cta,

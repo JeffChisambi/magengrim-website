@@ -1,10 +1,10 @@
 /* ==========================================================================
    Magengrim — "What We Build" showcase
-   Three tabs on the left drive three working demos on the laptop screen:
-   a trading desk (watchlist, chart, order ticket), a wallet (deposit and
-   withdraw flows, a ledger) and a brand studio (rename and re-skin the app
-   live). Everything is illustrative — the screen says so — and nothing
-   leaves the page. No dependencies.
+   Three tabs on the left drive what the laptop screen shows: a screenshot
+   of the live Pine site, a working wallet (deposit and withdraw flows, a
+   ledger) and a brand studio (rename and re-skin the app live). Figures in
+   the demos are illustrative — the screen says so — and nothing leaves the
+   page. No dependencies.
    ========================================================================== */
 
 (function () {
@@ -86,151 +86,8 @@
   });
 
   /* ========================================================= 1. invest */
-
-  // MSE names are real; every figure is illustrative and the screen says so.
-  var STOCKS = [
-    { sym: "NBM",      name: "National Bank of Malawi", px: 1940.00, chg: 2.14 },
-    { sym: "FDH",      name: "FDH Bank",                px: 212.50,  chg: 1.02 },
-    { sym: "STANDARD", name: "Standard Bank Malawi",    px: 2850.00, chg: -0.61 },
-    { sym: "TNM",      name: "Telekom Networks Malawi", px: 27.00,   chg: -1.36 },
-    { sym: "NICO",     name: "NICO Holdings",           px: 1345.00, chg: 0.84 },
-    { sym: "AIRTEL",   name: "Airtel Malawi",           px: 118.00,  chg: 3.51 },
-    { sym: "ILLOVO",   name: "Illovo Sugar Malawi",     px: 1620.00, chg: 0.00 },
-    { sym: "PCL",      name: "Press Corporation",       px: 3210.00, chg: -0.42 }
-  ];
-  var RANGE_N = { "1D": 48, "1W": 60, "1M": 66, "1Y": 90 };
-
-  // deterministic per symbol+range, so a chart looks the same every visit
-  function rng(seed) {
-    var s = seed >>> 0;
-    return function () {
-      s = (s * 1664525 + 1013904223) >>> 0;
-      return s / 4294967296;
-    };
-  }
-  function hash(str) {
-    var h = 2166136261;
-    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function series(stock, range) {
-    var n = RANGE_N[range] || 48;
-    var r = rng(hash(stock.sym + range));
-    var drift = stock.chg / 100 / n;
-    var vol = (range === "1Y" ? 0.05 : range === "1M" ? 0.03 : 0.012);
-    var v = stock.px / (1 + stock.chg / 100), out = [];
-    for (var i = 0; i < n; i++) {
-      v = v * (1 + drift + (r() - 0.5) * vol);
-      out.push(v);
-    }
-    // land on today's price so the chart agrees with the header
-    var k = stock.px / out[n - 1];
-    return out.map(function (x, i) { return x * (1 + (k - 1) * (i / (n - 1))); });
-  }
-  function pathFor(vals, w, h, pad) {
-    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
-    var span = (max - min) || 1;
-    var pts = vals.map(function (v, i) {
-      var x = (i / (vals.length - 1)) * w;
-      var y = pad + (1 - (v - min) / span) * (h - pad * 2);
-      return [x, y];
-    });
-    var d = "M" + pts[0][0].toFixed(1) + "," + pts[0][1].toFixed(1);
-    for (var i = 1; i < pts.length; i++) {
-      var p0 = pts[i - 1], p1 = pts[i], cx = ((p0[0] + p1[0]) / 2).toFixed(1);
-      d += " C" + cx + "," + p0[1].toFixed(1) + " " + cx + "," + p1[1].toFixed(1) + " " + p1[0].toFixed(1) + "," + p1[1].toFixed(1);
-    }
-    return { line: d, area: d + " L" + w + "," + h + " L0," + h + " Z" };
-  }
-
-  var invest = $(".mg-app--invest");
-  if (invest) {
-    var list = $("#mg-stocks", invest);
-    var cur = STOCKS[0], range = "1D", side = "buy", qty = 10;
-
-    STOCKS.forEach(function (s) {
-      var li = document.createElement("li");
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "mg-app__stock" + (s === cur ? " is-on" : "");
-      b.setAttribute("data-sym", s.sym);
-      b.innerHTML = "<b>" + s.sym + "</b><small>" + s.name + "</small>" +
-        '<span class="mg-app__chg ' + (s.chg >= 0 ? "is-up" : "is-down") + '">' + (s.chg >= 0 ? "+" : "") + s.chg.toFixed(2) + "%</span>";
-      b.addEventListener("click", function () { cur = s; paint(); });
-      li.appendChild(b);
-      list.appendChild(li);
-    });
-
-    var svg = $("#mg-svg", invest), line = $("#mg-line", invest), area = $("#mg-area", invest);
-
-    function paint() {
-      $$(".mg-app__stock", invest).forEach(function (b) {
-        b.classList.toggle("is-on", b.getAttribute("data-sym") === cur.sym);
-      });
-      $("#mg-sym", invest).textContent = cur.sym;
-      $("#mg-name", invest).textContent = cur.name;
-      $("#mg-px", invest).textContent = fmt(cur.px);
-      var chg = $("#mg-chg", invest);
-      chg.textContent = (cur.chg >= 0 ? "+" : "") + cur.chg.toFixed(2) + "%";
-      chg.className = "mg-app__chg " + (cur.chg >= 0 ? "is-up" : "is-down");
-      line.setAttribute("stroke", cur.chg >= 0 ? "var(--app-up)" : "var(--app-down)");
-
-      var p = pathFor(series(cur, range), 600, 220, 14);
-      line.setAttribute("d", p.line);
-      area.setAttribute("d", p.area);
-      if (!reduced) {
-        var len = line.getTotalLength();
-        line.style.strokeDasharray = len;
-        line.style.strokeDashoffset = len;
-        line.getBoundingClientRect();
-        line.style.transition = "stroke-dashoffset 700ms cubic-bezier(0.22,0.61,0.36,1)";
-        line.style.strokeDashoffset = 0;
-      }
-      ticket();
-    }
-
-    function ticket() {
-      $("#mg-qty", invest).textContent = qty;
-      $("#mg-tpx", invest).textContent = fmt(cur.px);
-      $("#mg-total", invest).textContent = fmt(cur.px * qty);
-      var place = $("#mg-place", invest);
-      place.textContent = (side === "buy" ? "Buy " : "Sell ") + cur.sym;
-      place.style.background = side === "buy" ? "" : "var(--app-down)";
-    }
-
-    $$(".mg-app__ranges button", invest).forEach(function (b) {
-      b.addEventListener("click", function () {
-        range = b.getAttribute("data-range");
-        $$(".mg-app__ranges button", invest).forEach(function (x) { x.classList.toggle("is-on", x === b); });
-        paint();
-      });
-    });
-    $$(".mg-app__seg [data-side]", invest).forEach(function (b) {
-      b.addEventListener("click", function () {
-        side = b.getAttribute("data-side");
-        $$(".mg-app__seg [data-side]", invest).forEach(function (x) { x.classList.toggle("is-on", x === b); });
-        ticket();
-      });
-    });
-    $$(".mg-app__stepper [data-step]", invest).forEach(function (b) {
-      b.addEventListener("click", function () {
-        qty = Math.max(1, Math.min(999, qty + parseInt(b.getAttribute("data-step"), 10) * (qty >= 100 ? 10 : 1)));
-        ticket();
-      });
-    });
-    $("#mg-place", invest).addEventListener("click", function () {
-      var orders = $("#mg-orders", invest);
-      var empty = orders.querySelector(".mg-app__empty");
-      if (empty) empty.remove();
-      var li = document.createElement("li");
-      li.innerHTML = "<b>" + (side === "buy" ? "Bought " : "Sold ") + qty + " " + cur.sym + "</b><span>" + fmt(cur.px * qty, 0) + "</span>";
-      orders.insertBefore(li, orders.firstChild);
-      while (orders.children.length > 4) orders.removeChild(orders.lastChild);
-      toast($("#mg-toast", invest), "Order placed: " + (side === "buy" ? "buy " : "sell ") + qty + " " + cur.sym);
-    });
-
-    paint();
-  }
+  // The Investment Platforms tab shows a screenshot of the live Pine site;
+  // nothing to wire up.
 
   /* ========================================================= 2. wallet */
 
