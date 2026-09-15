@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Magengrim — FAQ
+   A centred stack of numbered pill rows, one question each, opening in
+   place; a plus on the right that turns to a minus. Native <details>, so it
+   needs no script. Light: an off-white ground with a soft lilac wash where
+   the reference has its purple glow.
+   Scoped under .mg-faq because the theme styles `summary`, `p` and `h2`.
+   ========================================================================== */
+
+.mg-faq {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(64px, 8vw, 112px) 0;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(103, 61, 230, 0.12) 0%, rgba(103, 61, 230, 0) 70%),
+    radial-gradient(50% 40% at 85% 100%, rgba(103, 61, 230, 0.08) 0%, rgba(103, 61, 230, 0) 70%),
+    var(--mg-bg-alt, #f3f5f7);
+  color: var(--mg-ink);
+}
+
+.mg-faq .mg-faq__inner {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- Heading ------------------------------------------------------------ */
+
+.mg-faq .mg-faq__head {
+  margin: 0 auto clamp(30px, 4vw, 48px);
+  max-width: 560px;
+  text-align: center;
+}
+
+.mg-faq .mg-faq__title {
+  margin: 0 0 12px;
+  font-family: var(--mg-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--mg-ink);
+}
+
+.mg-faq .mg-faq__lede {
+  margin: 0;
+  font-size: clamp(0.94rem, 1.1vw, 1.02rem);
+  line-height: 1.6;
+  color: var(--mg-dim);
+}
+
+/* --- Rows --------------------------------------------------------------- */
+
+.mg-faq .mg-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mg-faq .mg-faq__item {
+  border: 1px solid rgba(13, 11, 26, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(13, 11, 26, 0.04);
+  transition: border-color 240ms var(--mg-ease), box-shadow 240ms var(--mg-ease);
+}
+
+.mg-faq .mg-faq__item:hover {
+  border-color: rgba(103, 61, 230, 0.28);
+}
+
+.mg-faq .mg-faq__item[open] {
+  border-color: rgba(103, 61, 230, 0.34);
+  box-shadow: 0 12px 32px -18px rgba(103, 61, 230, 0.45);
+}
+
+.mg-faq .mg-faq__q {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--mg-display);
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  color: var(--mg-ink);
+}
+
+.mg-faq .mg-faq__q::-webkit-details-marker { display: none; }
+.mg-faq .mg-faq__q::marker { content: ""; }
+
+.mg-faq .mg-faq__q:focus-visible {
+  outline: 2px solid var(--mg-purple);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+.mg-faq .mg-faq__num {
+  flex: 0 0 auto;
+  color: var(--mg-purple);
+  font-variant-numeric: tabular-nums;
+}
+
+.mg-faq .mg-faq__qtext { flex: 1 1 auto; }
+
+/* the plus: two bars, one of which turns away when open */
+.mg-faq .mg-faq__toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+}
+
+.mg-faq .mg-faq__toggle::before,
+.mg-faq .mg-faq__toggle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mg-ink);
+  transform: translate(-50%, -50%);
+  transition: transform 260ms var(--mg-ease), background-color 260ms var(--mg-ease);
+}
+
+.mg-faq .mg-faq__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+.mg-faq .mg-faq__item[open] .mg-faq__toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.mg-faq .mg-faq__item[open] .mg-faq__toggle::before,
+.mg-faq .mg-faq__item[open] .mg-faq__toggle::after { background: var(--mg-purple); }
+
+.mg-faq .mg-faq__a {
+  padding: 0 22px 20px 22px;
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
+  line-height: 1.65;
+  color: var(--mg-dim);
+  animation: mgFaqIn 260ms var(--mg-ease) both;
+}
+
+.mg-faq .mg-faq__a p { margin: 0; }
+.mg-faq .mg-faq__a p + p { margin-top: 10px; }
+
+.mg-faq .mg-faq__a a {
+  color: var(--mg-purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes mgFaqIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --- Foot --------------------------------------------------------------- */
+
+.mg-faq .mg-faq__foot {
+  margin: clamp(26px, 3vw, 36px) 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--mg-dim);
+}
+
+.mg-faq .mg-faq__foot a {
+  color: var(--mg-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(103, 61, 230, 0.5);
+  transition: color 240ms var(--mg-ease);
+}
+
+.mg-faq .mg-faq__foot a:hover,
+.mg-faq .mg-faq__foot a:focus-visible {
+  color: var(--mg-purple);
+}
+
+/* --- Responsive --------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .mg-faq .mg-faq__q {
+    padding: 16px 16px 16px 18px;
+    gap: 10px;
+  }
+
+  .mg-faq .mg-faq__a {
+    padding: 0 18px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-faq .mg-faq__item,
+  .mg-faq .mg-faq__toggle::before,
+  .mg-faq .mg-faq__toggle::after,
+  .mg-faq .mg-faq__foot a {
+    transition: none;
+  }
+
+  .mg-faq .mg-faq__a {
+    animation: none;
+  }
+}
