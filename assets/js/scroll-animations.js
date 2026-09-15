@@ -68,9 +68,8 @@
     [".mg-faq__head, .mg-faq__list > li, .mg-faq__foot", "up"],
     [".mg-ft__brand, .mg-ft__col, .mg-ft__bar", "up"],
     [".mg-ab__head, .mg-ab__card, .mg-ab__note, .mg-ab__meta", "up"],
-    [".mg-fnd__wordmark, .mg-ct__wordmark", "fade"],
-    [".mg-fnd__tagline, .mg-fnd__srtitle, .mg-fnd__person", "up"],
-    [".mg-fnd__photo", "zoom"],
+    [".mg-ct__wordmark", "fade"],
+    [".mg-fnd__head, .mg-fnd__person", "up"],
     [".magengrim-form-row", "up"]
   ];
   INNER.forEach(function (rule) {
