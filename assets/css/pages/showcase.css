@@ -137,6 +137,10 @@
 
 .mg-show .mg-show__tabtitle {
   flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;     /* the theme sets buttons to nowrap; a long title must
+                              wrap under the plus, not run beneath it */
+  overflow-wrap: anywhere;
   font-family: var(--mg-display);
   font-size: 1.05rem;
   font-weight: 600;
