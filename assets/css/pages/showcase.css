@@ -374,30 +374,8 @@
 
 .mg-app .mg-app__railhead {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2cqw;
+  justify-content: flex-end;
   padding: 2cqw 2.6cqw 0;
-}
-
-.mg-app .mg-app__railtitle {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2cqw;
-  margin: 0;
-  font-family: var(--mg-display);
-  font-size: 1.05em;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-}
-
-.mg-app .mg-app__railtitle span {
-  font-family: var(--mg-body);
-  font-size: 0.78em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--app-faint);
 }
 
 .mg-app .mg-app__railnav {
@@ -542,7 +520,6 @@
 /* --- Small screens: the app drops its side columns ---------------------- */
 
 @container screen (max-width: 430px) {
-  .mg-app .mg-app__railtitle span { display: none; }
   .mg-app .mg-app__rcard { flex-basis: 46cqw; }
   .mg-app .mg-app__rtext { display: none; }
 }
