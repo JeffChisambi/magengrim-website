@@ -125,7 +125,11 @@
   transition: color 220ms var(--mg-ease);
 }
 
+/* the theme paints every focused button in its primary colour; a click
+   leaves the tab focused, so :focus and :active are covered as well */
 .mg-show .mg-show__tab:hover,
+.mg-show .mg-show__tab:focus,
+.mg-show .mg-show__tab:active,
 .mg-show .mg-show__tab:focus-visible {
   background: transparent;
   color: var(--show-ink);
