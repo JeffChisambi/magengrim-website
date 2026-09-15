@@ -7,10 +7,47 @@
 
 .mg-ft {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   padding: clamp(44px, 5vw, 72px) 0 clamp(26px, 3vw, 38px);
   background: #09080f;
   color: #ffffff;
+}
+
+/* --- Video ground ------------------------------------------------------- */
+
+/* The same loop as the "future of finance" band, held further back: the
+   footer is a place to read links, so the render is pulled down under a
+   heavier scrim than the band carries and framed from its calmer lower half. */
+.mg-ft .mg-ft__video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  pointer-events: none;
+}
+
+.mg-ft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to bottom, rgba(9, 8, 15, 0.7) 0%, rgba(9, 8, 15, 0.42) 40%, rgba(9, 8, 15, 0.72) 100%),
+    radial-gradient(80% 70% at 50% 40%, rgba(9, 8, 15, 0) 0%, rgba(9, 8, 15, 0.5) 100%);
+  pointer-events: none;
+}
+
+.mg-ft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/hero-noise.png?v=2") repeat center top / 154px auto;
+  pointer-events: none;
 }
 
 .mg-ft .mg-ft__inner {
@@ -48,7 +85,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
 /* --- Grid --------------------------------------------------------------- */

@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
 <link rel="stylesheet" href="assets/css/pages/future.css?v=2">
-<link rel="stylesheet" href="assets/css/footer.css?v=1">
+<link rel="stylesheet" href="assets/css/footer.css?v=2">
 <link rel="stylesheet" href="assets/css/site-fixes.css?v=5">
 <link rel="stylesheet" href="assets/css/payments-card.css">
 <script>document.documentElement.className += " mg-js";</script>
@@ -289,6 +289,9 @@
 				</div>
 		<div class="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support">
 <footer class="mg-ft">
+  <video class="mg-ft__video" autoplay muted loop playsinline preload="metadata" poster="assets/images/future-poster.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/future_finance.mp4" type="video/mp4">
+  </video>
 
   <p class="mg-ft__wordmark" aria-hidden="true">Magengrim</p>
 
@@ -351,12 +354,14 @@
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
 <script>
 (function () {
-  var v = document.querySelector('.mg-fut__video');
-  if (!v) return;
+  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video');
+  if (!vids.length) return;
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {
-    if (mq && mq.matches) { v.pause(); v.removeAttribute('autoplay'); }
-    else { v.play && v.play().catch(function () {}); }
+    vids.forEach(function (v) {
+      if (mq && mq.matches) { v.pause(); v.removeAttribute('autoplay'); }
+      else { v.play && v.play().catch(function () {}); }
+    });
   }
   apply();
   if (mq && mq.addEventListener) mq.addEventListener('change', apply);

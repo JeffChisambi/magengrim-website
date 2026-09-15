@@ -2,8 +2,7 @@
 """Magengrim — "future of finance" band loop (EEVEE Next / Blender 5.x).
 
 A wide emissive ribbon arcs across a black frame in the brand purples, seen
-through a row of glass slats that refract it into soft vertical streaks; a
-dark orb with a lit rim sits low in the frame. Everything that moves is
+cut by soft vertical panels in the compositor. Everything that moves is
 driven by `frame` with a period of F_END, so the clip loops without a seam.
 
 usage:
@@ -275,69 +274,7 @@ _ribbons.append((rib2, 35))
 
 # ============================================================ 2. (streaks are done in the compositor)
 
-# ============================================================ 3. orb
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.40, segments=96, ring_count=48, location=(-1.2, -9.5, -1.45))
-orb = bpy.context.active_object
-orb.name = "Orb"
-for p in orb.data.polygons:
-    p.use_smooth = True
-om = bpy.data.materials.new("OrbBody")
-om.use_nodes = True
-op = om.node_tree.nodes["Principled BSDF"]
-op.inputs["Base Color"].default_value = (0.02, 0.018, 0.035, 1.0)
-op.inputs["Roughness"].default_value = 0.28
-op.inputs["Metallic"].default_value = 0.35
-orb.data.materials.append(om)
-
-bpy.ops.mesh.primitive_torus_add(major_radius=0.46, minor_radius=0.032, major_segments=128, minor_segments=24,
-                                 location=(-1.2, -9.05, -1.45), rotation=(math.radians(90), 0, 0))
-ring = bpy.context.active_object
-ring.name = "OrbRing"
-for p in ring.data.polygons:
-    p.use_smooth = True
-rm, rnt, rem = emission_mat("OrbRing")
-# a bright crescent on the ring: radial gradient around its own centre
-rtc = rnt.nodes.new("ShaderNodeTexCoord")
-rmap = rnt.nodes.new("ShaderNodeMapping")
-rmap.inputs["Rotation"].default_value = (0, 0, math.radians(-125))
-rnt.links.new(rtc.outputs["Object"], rmap.inputs["Vector"])
-rgrad = rnt.nodes.new("ShaderNodeTexGradient")
-rgrad.gradient_type = 'RADIAL'
-rnt.links.new(rmap.outputs["Vector"], rgrad.inputs["Vector"])
-rramp = rnt.nodes.new("ShaderNodeValToRGB")
-rc = rramp.color_ramp
-rc.interpolation = 'EASE'
-rc.elements[0].position, rc.elements[0].color = 0.0, (*CORE, 1)
-rc.elements[1].position, rc.elements[1].color = 0.55, (0.16, 0.09, 0.40, 1)
-e = rc.elements.new(0.22); e.color = (*LILAC, 1)
-e = rc.elements.new(0.90); e.color = (*PURPLE, 1)
-rnt.links.new(rgrad.outputs["Fac"], rramp.inputs["Fac"])
-rnt.links.new(rramp.outputs["Color"], rem.inputs["Color"])
-rem.inputs["Strength"].default_value = 7.0
-drive(rem.inputs["Strength"], 'default_value', '7.0 + 1.8*sin(frame*2*pi/%d + 1.2)' % F_END)
-ring.data.materials.append(rm)
-# the crescent slowly turns, one full turn per loop
-drive(rmap.inputs["Rotation"], 'default_value', '-2.18 + frame*2*pi/%d' % F_END, 2)
-
-# a faint halo plane behind the orb so its glow has somewhere to land
-bpy.ops.mesh.primitive_plane_add(size=2.2, location=(-1.2, -8.75, -1.45), rotation=(math.radians(90), 0, 0))
-halo = bpy.context.active_object
-halo.name = "OrbHalo"
-hm, hnt, hem = emission_mat("OrbHalo")
-hm.blend_method = 'BLEND'
-setp(hm, 'surface_render_method', 'BLENDED')
-htc = hnt.nodes.new("ShaderNodeTexCoord")
-hgr = hnt.nodes.new("ShaderNodeTexGradient"); hgr.gradient_type = 'SPHERICAL'
-hmp = hnt.nodes.new("ShaderNodeMapping"); hmp.inputs["Scale"].default_value = (1.0, 1.0, 1.0)
-hnt.links.new(htc.outputs["Object"], hmp.inputs["Vector"]); hnt.links.new(hmp.outputs["Vector"], hgr.inputs["Vector"])
-hpow = hnt.nodes.new("ShaderNodeMath"); hpow.operation = 'POWER'; hpow.inputs[1].default_value = 2.6
-hnt.links.new(hgr.outputs["Fac"], hpow.inputs[0])
-hmix = hnt.nodes.new("ShaderNodeMixShader"); htr = hnt.nodes.new("ShaderNodeBsdfTransparent")
-hout = [n for n in hnt.nodes if n.type == 'OUTPUT_MATERIAL'][0]
-hem.inputs["Color"].default_value = (*PURPLE, 1)
-hem.inputs["Strength"].default_value = 1.4
-hnt.links.new(hpow.outputs[0], hmix.inputs["Fac"]); hnt.links.new(htr.outputs[0], hmix.inputs[1]); hnt.links.new(hem.outputs[0], hmix.inputs[2]); hnt.links.new(hmix.outputs[0], hout.inputs[0])
-halo.data.materials.append(hm)
+# ============================================================ 3. (no orb — removed at the client's request)
 
 # ============================================================ 4. camera
 cam_d = bpy.data.cameras.new("Cam")

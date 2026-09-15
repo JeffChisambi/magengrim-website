@@ -102,7 +102,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="stylesheet" href="../assets/css/nav.css">
 <link rel="stylesheet" href="../assets/css/hero.css?v=20">
 <link rel="stylesheet" href="../assets/css/pages/about.css?v=6">
-<link rel="stylesheet" href="../assets/css/footer.css?v=1">
+<link rel="stylesheet" href="../assets/css/footer.css?v=2">
 <link rel="stylesheet" href="../assets/css/site-fixes.css?v=5">
 <script>document.documentElement.className += " mg-js";</script>
 </head>
@@ -318,6 +318,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				</div>
 		<div class="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support">
 <footer class="mg-ft">
+  <video class="mg-ft__video" autoplay muted loop playsinline preload="metadata" poster="../assets/images/future-poster.webp" aria-hidden="true" tabindex="-1">
+    <source src="../assets/video/future_finance.mp4" type="video/mp4">
+  </video>
 
   <p class="mg-ft__wordmark" aria-hidden="true">Magengrim</p>
 
@@ -459,5 +462,21 @@ const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(
 
 
 </div><span id="elementor-device-mode" class="elementor-screen-only"></span><svg style="display: none;" class="e-font-icon-svg-symbols"></svg><script src="../assets/js/plugins/fixed-header.js?v=2"></script>
+<script>
+(function () {
+  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video');
+  if (!vids.length) return;
+  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply() {
+    vids.forEach(function (v) {
+      if (mq && mq.matches) { v.pause(); v.removeAttribute('autoplay'); }
+      else { v.play && v.play().catch(function () {}); }
+    });
+  }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script>
+
 <script src="../assets/js/scroll-animations.js" defer></script>
 </body></html>
