@@ -12,8 +12,31 @@
 
 .mg-show {
   --show-gap: clamp(28px, 4vw, 64px);
+  /* the section runs on the site's near-black; the copy inverts to match */
+  --show-ink: #ffffff;
+  --show-muted: rgba(255, 255, 255, 0.62);
+  --show-faint: rgba(255, 255, 255, 0.42);
+  --show-line: rgba(255, 255, 255, 0.1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 7vw, 96px);
-  background: var(--mg-bg-alt);
+  background: #09080f;
+  color: var(--show-ink);
+}
+
+/* A soft brand-coloured pool of light behind the laptop, so a black device
+   does not dissolve into a black ground. */
+.mg-show::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -10%;
+  top: 8%;
+  width: 62%;
+  height: 84%;
+  background: radial-gradient(50% 50% at 55% 50%, rgba(103, 61, 230, 0.28) 0%, rgba(103, 61, 230, 0.1) 45%, rgba(103, 61, 230, 0) 72%);
+  pointer-events: none;
 }
 
 .mg-show .mg-show__inner {
@@ -39,7 +62,7 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
   font-weight: 700;
-  color: var(--mg-ink);
+  color: var(--show-ink);
 }
 
 .mg-show .mg-show__mark {
@@ -55,18 +78,18 @@
   max-width: 40ch;
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--mg-faint);
+  color: var(--show-faint);
 }
 
 .mg-show .mg-show__tabs {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--mg-line);
+  border-top: 1px solid var(--show-line);
 }
 
 .mg-show .mg-show__item {
-  border-bottom: 1px solid var(--mg-line);
+  border-bottom: 1px solid var(--show-line);
 }
 
 /* Each tab is a full-width row: number, title, and a chevron that turns when
@@ -82,14 +105,14 @@
   background: transparent;
   text-align: left;
   cursor: pointer;
-  color: var(--mg-ink);
+  color: var(--show-ink);
   transition: color 220ms var(--mg-ease);
 }
 
 .mg-show .mg-show__tab:hover,
 .mg-show .mg-show__tab:focus-visible {
   background: transparent;
-  color: var(--mg-purple);
+  color: #9a7cf5;
   outline: none;
 }
 
@@ -104,7 +127,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--mg-faint);
+  color: var(--show-faint);
 }
 
 .mg-show .mg-show__tabtitle {
@@ -130,11 +153,11 @@
 }
 
 .mg-show .mg-show__tab[aria-selected="true"] {
-  color: var(--mg-ink);
+  color: var(--show-ink);
 }
 
 .mg-show .mg-show__tab[aria-selected="true"] .mg-show__num {
-  color: var(--mg-purple);
+  color: #9a7cf5;
 }
 
 .mg-show .mg-show__tab[aria-selected="true"]::after {
@@ -151,7 +174,7 @@
   max-width: 44ch;
   font-size: 0.86rem;
   line-height: 1.68;
-  color: var(--mg-muted);
+  color: var(--show-muted);
 }
 
 .mg-show .mg-show__actions {
@@ -168,10 +191,9 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--mg-surface);
-  color: var(--mg-ink);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--show-ink);
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(13, 11, 26, 0.06);
   transition: background-color 260ms var(--mg-ease), color 260ms var(--mg-ease);
 }
 
@@ -187,17 +209,17 @@
   gap: 7px;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--mg-ink);
+  color: var(--show-ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(13, 11, 26, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
   padding-bottom: 2px;
   transition: color 260ms var(--mg-ease), border-color 260ms var(--mg-ease);
 }
 
 .mg-show .mg-show__live:hover,
 .mg-show .mg-show__live:focus-visible {
-  color: var(--mg-purple);
-  border-bottom-color: var(--mg-purple);
+  color: #9a7cf5;
+  border-bottom-color: #9a7cf5;
 }
 
 /* --- Device ------------------------------------------------------------- */
@@ -212,7 +234,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1421 / 1107;
-  filter: drop-shadow(0 30px 40px rgba(13, 11, 26, 0.22));
+  filter: drop-shadow(0 34px 44px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.18));
 }
 
 .mg-show .mg-show__frame {
