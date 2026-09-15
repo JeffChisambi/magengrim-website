@@ -274,19 +274,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
     <ul class="mg-faq__list">
     <li>
-      <details class="mg-faq__item" open>
+      <details class="mg-faq__item" name="faq" open>
         <summary class="mg-faq__q"><span class="mg-faq__num">1.</span><span class="mg-faq__qtext">What does Magengrim build?</span><span class="mg-faq__toggle" aria-hidden="true"></span></summary>
         <div class="mg-faq__a"><p>Magengrim is a fintech company. We design, build and operate finance and investment platforms for Africa &#8212; from Pine, our stock-market investing app, to digital wallets and the branded platforms that brokerages and banks run on. We engineer, deploy and maintain the whole stack.</p></div>
       </details>
     </li>
     <li>
-      <details class="mg-faq__item">
+      <details class="mg-faq__item" name="faq">
         <summary class="mg-faq__q"><span class="mg-faq__num">2.</span><span class="mg-faq__qtext">What is Pine?</span><span class="mg-faq__toggle" aria-hidden="true"></span></summary>
         <div class="mg-faq__a"><p>Pine is our investment app for the Malawi Stock Exchange. It lets anyone open an account, fund it, and buy and sell listed shares from their phone &#8212; with live market data and portfolio tracking built in. You can see it at investpine.online.</p></div>
       </details>
     </li>
     <li>
-      <details class="mg-faq__item">
+      <details class="mg-faq__item" name="faq">
         <summary class="mg-faq__q"><span class="mg-faq__num">3.</span><span class="mg-faq__qtext">Do you build platforms for other companies?</span><span class="mg-faq__toggle" aria-hidden="true"></span></summary>
         <div class="mg-faq__a"><p>Yes. Alongside our own products we build branded investment, trading and payment platforms for brokerages, banks and asset managers &#8212; web, iOS and Android &#8212; and run the infrastructure behind them.</p></div>
       </details>
@@ -294,6 +294,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </ul>
     <p class="mg-faq__foot">Something else on your mind? <a href="contact-us.html">Talk to us</a></p>
   </div>
+  <script>
+    // One open at a time. The `name` attribute does this natively; older
+    // browsers get the same from this.
+    (function () {
+      var items = document.querySelectorAll(".mg-faq__item");
+      items.forEach(function (d) {
+        d.addEventListener("toggle", function () {
+          if (!d.open) return;
+          items.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+        });
+      });
+    })();
+  </script>
 </section>
 				</div>
 		<div class="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support">
