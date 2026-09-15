@@ -501,6 +501,16 @@
   color: var(--app-ink);
 }
 
+/* the KwathuChat and KwathuPay cards carry their own wordmarks in place of
+   an icon, sat in the same vertical slot */
+.mg-app .mg-app__rlogo {
+  display: block;
+  width: 78%;
+  height: 5.2cqw;
+  margin-bottom: 0.4cqw;
+  object-fit: contain;
+}
+
 .mg-app .mg-app__rtitle {
   margin: 0;
   font-family: var(--mg-display);
