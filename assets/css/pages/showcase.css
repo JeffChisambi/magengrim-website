@@ -81,27 +81,43 @@
   color: var(--show-faint);
 }
 
+/* The list follows the FAQ: one rounded row per item, numbered, with a plus
+   on the right that turns to a minus when the row is open — set dark here. */
 .mg-show .mg-show__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--show-line);
 }
 
 .mg-show .mg-show__item {
-  border-bottom: 1px solid var(--show-line);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: border-color 240ms var(--mg-ease), box-shadow 240ms var(--mg-ease), background-color 240ms var(--mg-ease);
 }
 
-/* Each tab is a full-width row: number, title, and a chevron that turns when
-   open. The theme's global `button` reset is overridden explicitly. */
+.mg-show .mg-show__item:hover {
+  border-color: rgba(154, 124, 245, 0.4);
+}
+
+.mg-show .mg-show__item:has(.mg-show__tab[aria-selected="true"]) {
+  border-color: rgba(154, 124, 245, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 12px 32px -18px rgba(103, 61, 230, 0.7);
+}
+
+/* The theme's global `button` reset is overridden explicitly. */
 .mg-show .mg-show__tab {
   display: flex;
-  align-items: baseline;
-  gap: 16px;
+  align-items: center;
+  gap: 14px;
   width: 100%;
-  padding: 18px 0;
+  padding: 18px 20px 18px 22px;
   border: 0;
-  border-radius: 0;
+  border-radius: 16px;
   background: transparent;
   text-align: left;
   cursor: pointer;
@@ -112,22 +128,22 @@
 .mg-show .mg-show__tab:hover,
 .mg-show .mg-show__tab:focus-visible {
   background: transparent;
-  color: #9a7cf5;
+  color: var(--show-ink);
   outline: none;
 }
 
-.mg-show .mg-show__tab:focus-visible .mg-show__tabtitle {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.mg-show .mg-show__tab:focus-visible {
+  outline: 2px solid var(--mg-purple);
+  outline-offset: 3px;
 }
 
 .mg-show .mg-show__num {
   flex: none;
-  font-family: var(--mg-body);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--show-faint);
+  font-family: var(--mg-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #9a7cf5;
 }
 
 .mg-show .mg-show__tabtitle {
@@ -139,34 +155,30 @@
   letter-spacing: -0.012em;
 }
 
+/* the plus: two bars, one of which turns away when open */
+.mg-show .mg-show__tab::before,
 .mg-show .mg-show__tab::after {
   content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-left: auto;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(-45deg);
-  opacity: 0.55;
-  transition: transform 260ms var(--mg-ease), opacity 260ms var(--mg-ease);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--show-ink);
+  transform: translateY(-50%);
+  transition: transform 260ms var(--mg-ease), background-color 260ms var(--mg-ease);
 }
 
-.mg-show .mg-show__tab[aria-selected="true"] {
-  color: var(--show-ink);
-}
+.mg-show .mg-show__tab { position: relative; padding-right: 54px; }
+.mg-show .mg-show__tab::after { transform: translateY(-50%) rotate(90deg); }
 
-.mg-show .mg-show__tab[aria-selected="true"] .mg-show__num {
-  color: #9a7cf5;
-}
-
-.mg-show .mg-show__tab[aria-selected="true"]::after {
-  transform: translateY(-2px) rotate(45deg);
-  opacity: 1;
-}
+.mg-show .mg-show__tab[aria-selected="true"]::after { transform: translateY(-50%) rotate(0deg); }
+.mg-show .mg-show__tab[aria-selected="true"]::before,
+.mg-show .mg-show__tab[aria-selected="true"]::after { background: #9a7cf5; }
 
 .mg-show .mg-show__body {
-  padding: 0 0 22px 32px;
+  padding: 0 22px 22px 22px;
 }
 
 .mg-show .mg-show__text {
@@ -527,7 +539,9 @@
     animation: none;
   }
 
+  .mg-show .mg-show__item,
   .mg-show .mg-show__tab,
+  .mg-show .mg-show__tab::before,
   .mg-show .mg-show__tab::after {
     transition: none;
   }
