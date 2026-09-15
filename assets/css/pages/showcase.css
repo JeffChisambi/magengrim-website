@@ -489,14 +489,30 @@
 /* ============================== 1. Invest: screenshot ===================== */
 
 /* The live Pine site, fitted to the screen's width and pinned to the top so
-   the nav, headline and store buttons all survive; the screenshot is wider
-   than the screen, so the sliver beneath it continues in the image's own
-   bottom tone rather than showing a hard edge. */
+   the nav, headline and store buttons all survive. The screenshot is wider
+   than the screen (2.11:1 against 1.81:1); cropping it to fill would lose
+   the logo and the "Get the app" button, and a flat fill under it read as a
+   bar. So the screen is filled edge to edge with a blurred copy of the same
+   image, and the sharp one sits on top: below its bottom edge the forest
+   simply continues, out of focus. */
 .mg-app--shot {
   background: #323222;
+  isolation: isolate;
+}
+
+.mg-app--shot::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  background: url("../../images/pine-site.webp") center 100% / cover no-repeat;
+  filter: blur(14px) brightness(0.92);
+  pointer-events: none;
 }
 
 .mg-app .mg-app__shot {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
