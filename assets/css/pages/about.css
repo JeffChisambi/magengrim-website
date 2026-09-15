@@ -142,9 +142,7 @@
   padding: clamp(24px, 2.6vw, 34px);
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  background:
-    radial-gradient(90% 70% at 50% 110%, rgba(103, 61, 230, 0.2) 0%, transparent 60%),
-    linear-gradient(180deg, #17151f 0%, #0b0a12 100%);
+  background: #100e17;
   transition:
     border-color 260ms var(--mg-ease),
     transform 260ms var(--mg-ease);
@@ -234,8 +232,8 @@
 
 /* ==========================================================================
    Founders
-   Set in the home page's language: the same near-black ground and pool of
-   brand light as What We Build, a display heading with the arrow mark, and
+   Set in the home page's language: the same near-black ground as What We
+   Build, a display heading with the arrow mark, and
    the two founders as cards in the rail's idiom, portrait beside name and
    biography.
    ========================================================================== */
@@ -247,19 +245,6 @@
   padding: clamp(56px, 7vw, 104px) 0 clamp(56px, 7vw, 96px);
   background: #09080f;
   color: #ffffff;
-}
-
-.mg-fnd::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 30%;
-  width: 70%;
-  height: 90%;
-  transform: translateX(-50%);
-  background: radial-gradient(50% 50% at 50% 50%, rgba(103, 61, 230, 0.26) 0%, rgba(103, 61, 230, 0.08) 48%, rgba(103, 61, 230, 0) 72%);
-  pointer-events: none;
 }
 
 .mg-fnd::after {
@@ -338,15 +323,12 @@
   padding: clamp(16px, 1.8vw, 22px);
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  background:
-    radial-gradient(90% 70% at 50% 110%, rgba(103, 61, 230, 0.2) 0%, transparent 60%),
-    linear-gradient(180deg, #17151f 0%, #0b0a12 100%);
-  transition: border-color 260ms var(--mg-ease), transform 260ms var(--mg-ease), box-shadow 260ms var(--mg-ease);
+  background: #100e17;
+  transition: border-color 260ms var(--mg-ease), transform 260ms var(--mg-ease);
 }
 
 .mg-fnd .mg-fnd__person:hover {
   border-color: rgba(154, 124, 245, 0.45);
-  box-shadow: 0 24px 48px -28px rgba(103, 61, 230, 0.6);
   transform: translateY(-3px);
 }
 
