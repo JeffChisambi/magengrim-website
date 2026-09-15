@@ -451,12 +451,12 @@
 /* the card */
 .mg-app .mg-app__rcard {
   position: relative;
-  flex: 0 0 31cqw;
+  flex: 0 0 34cqw;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6cqw;
-  padding: 2cqw 2cqw 2.2cqw;
+  gap: 0.7cqw;
+  padding: 2.4cqw 2.4cqw 2.6cqw;
   border-radius: 1.4cqw;
   border: 1px solid rgba(255, 255, 255, 0.09);
   background:
@@ -475,7 +475,7 @@
 .mg-app .mg-app__rtitle {
   margin: 0;
   font-family: var(--mg-display);
-  font-size: 1.04em;
+  font-size: 1.3em;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
@@ -484,9 +484,9 @@
 
 .mg-app .mg-app__rtext {
   margin: 0;
-  font-size: 0.8em;
+  font-size: 0.95em;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 /* the mark sits large in the lower half; every one of them is white */
@@ -494,36 +494,37 @@
 .mg-app .mg-app__rlogo {
   order: 10;
   display: block;
-  margin-top: auto;
+  margin: auto 0;                    /* centred in the space under the copy */
+  align-self: center;
   color: #ffffff;
   object-fit: contain;
-  object-position: left bottom;
-  filter: drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
+  object-position: center;
+  filter: drop-shadow(0 0 1.6cqw rgba(255, 255, 255, 0.32));
 }
 
 .mg-app .mg-app__ricon {
-  width: 8.4cqw;
-  height: 8.4cqw;
+  width: 13cqw;
+  height: 13cqw;
 }
 
 .mg-app .mg-app__rlogo {
-  width: 86%;
-  height: 8.4cqw;
+  width: 92%;
+  height: 12cqw;
 }
 
 /* the supplied SVGs come in their own colours; flattened to white */
 .mg-app img.mg-app__ricon,
 .mg-app img.mg-app__rlogo {
-  filter: brightness(0) invert(1) drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
+  filter: brightness(0) invert(1) drop-shadow(0 0 1.6cqw rgba(255, 255, 255, 0.32));
 }
 
 /* --- Small screens: the app drops its side columns ---------------------- */
 
 @container screen (max-width: 430px) {
-  .mg-app .mg-app__rcard { flex-basis: 46cqw; padding: 1.6cqw; }
+  .mg-app .mg-app__rcard { flex-basis: 46cqw; padding: 1.8cqw; }
   .mg-app .mg-app__rtext { display: none; }
-  .mg-app .mg-app__ricon { width: 7cqw; height: 7cqw; }
-  .mg-app .mg-app__rlogo { height: 7cqw; }
+  .mg-app .mg-app__ricon { width: 10cqw; height: 10cqw; }
+  .mg-app .mg-app__rlogo { height: 9cqw; }
 }
 
 /* --- Page responsive ---------------------------------------------------- */
