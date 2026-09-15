@@ -4,3 +4,6 @@
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Blender frame sequences and render logs (regenerable from the build scripts)
+blender/out/

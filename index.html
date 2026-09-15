@@ -48,8 +48,9 @@
 <link rel="stylesheet" href="assets/css/scroll-animations.css">
 <link rel="stylesheet" id="solutions-css" href="assets/css/pages/solutions.css?v=17" media="all">
 <link rel="stylesheet" href="assets/css/scroll-animations-extra.css">
-<link rel="stylesheet" href="assets/css/hero.css?v=19">
+<link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
+<link rel="stylesheet" href="assets/css/pages/future.css?v=2">
 <link rel="stylesheet" href="assets/css/footer.css?v=1">
 <link rel="stylesheet" href="assets/css/site-fixes.css?v=5">
 <link rel="stylesheet" href="assets/css/payments-card.css">
@@ -209,26 +210,32 @@
 
   </div>
 </section>
-								<section class="mg-band mg-band--media elementor-section elementor-top-section elementor-element elementor-element-399df327 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="399df327" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-							<div class="elementor-background-overlay"></div>
-							<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-29e9bb7e" data-id="29e9bb7e" data-element_type="column" data-e-type="column" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-c60dd18 elementor-widget elementor-widget-spacer" data-id="c60dd18" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
-							<div class="elementor-spacer">
-			<div class="elementor-spacer-inner"></div>
-		</div>
-						</div>
-				<div class="elementor-element elementor-element-741093f8 elementor-widget elementor-widget-heading" data-id="741093f8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<h2 class="elementor-heading-title elementor-size-default">Building the Future of Finance in Africa</h2>				</div>
-				<div class="elementor-element elementor-element-36e4ac9f elementor-widget elementor-widget-text-editor" data-id="36e4ac9f" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-									From a first share on the stock exchange to everyday payments, we build the platforms that bring modern finance to the continent &#8212; secure, simple, and made here.								</div>
-				<div class="elementor-element elementor-element-58593b6a elementor-widget elementor-widget-jkit_button" data-id="58593b6a" data-element_type="widget" data-e-type="widget" data-widget_type="jkit_button.default">
-					<div class="jeg-elementor-kit jkit-button  icon-position-after jeg_module_242_11_6a6755732e804"><a href="#" class="jkit-button-wrapper">Talk to Us</a></div>				</div>
-					</div>
-		</div>
-					</div>
-		</section>
+								<section class="mg-fut" data-anim="fade">
+  <video class="mg-fut__video" autoplay muted loop playsinline preload="metadata" poster="assets/images/future-poster.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/future_finance.mp4" type="video/mp4">
+  </video>
+
+  <div class="mg-fut__inner">
+    <p class="mg-fut__tag"><span class="mg-fut__dot" aria-hidden="true"></span>Pine is live on the Malawi Stock Exchange</p>
+
+    <h2 class="mg-fut__title">Building the Future<br>of Finance in Africa</h2>
+
+    <p class="mg-fut__lede">From a first share on the stock exchange to everyday payments, we build the platforms that bring modern finance to the continent &#8212; secure, simple, and made here.</p>
+
+    <div class="mg-fut__actions">
+      <a class="mg-fut__btn mg-fut__btn--primary" href="pages/contact-us.html">Talk to us</a>
+      <a class="mg-fut__btn mg-fut__btn--ghost" href="https://investpine.online/" target="_blank" rel="noopener noreferrer"><span>See Pine</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="18" x2="18" y2="6"></line><polyline points="9 6 18 6 18 15"></polyline></svg></a>
+    </div>
+
+    <ul class="mg-fut__nodes" aria-hidden="true">
+      <li class="mg-fut__node" style="--x: 11%; --y: 30%">Invest</li>
+      <li class="mg-fut__node" style="--x: 86%; --y: 26%">Pay</li>
+      <li class="mg-fut__node" style="--x: 80%; --y: 76%">Save</li>
+      <li class="mg-fut__node" style="--x: 16%; --y: 80%">Move money</li>
+    </ul>
+  </div>
+</section>
+
 				<section class="elementor-section elementor-top-section elementor-element elementor-element-36f98580 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="36f98580" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
 						<div class="elementor-container elementor-column-gap-no">
 					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-8b1a588" data-id="8b1a588" data-element_type="column" data-e-type="column">
@@ -342,5 +349,19 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
+<script>
+(function () {
+  var v = document.querySelector('.mg-fut__video');
+  if (!v) return;
+  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply() {
+    if (mq && mq.matches) { v.pause(); v.removeAttribute('autoplay'); }
+    else { v.play && v.play().catch(function () {}); }
+  }
+  apply();
+  if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+})();
+</script>
+
 <script src="assets/js/payments-card.js" defer></script>
 </body></html>
