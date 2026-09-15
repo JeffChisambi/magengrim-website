@@ -1,9 +1,8 @@
 /* ==========================================================================
    Magengrim — "What We Build" showcase
    Three tabs on the left drive what the laptop screen shows: a recording
-   of the live Pine site, the KwathuPay card film, and a set of cards for the
-   Kwathu business operating system. Figures on the cards are illustrative —
-   the screen says so — and nothing leaves the page. No dependencies.
+   of the live Pine site, the KwathuPay card film, and a scrolling rail of
+   cards for the Kwathu business operating system. No dependencies.
    ========================================================================== */
 
 (function () {
@@ -81,33 +80,66 @@
   // The Wallets & Payments tab plays the KwathuPay card film the same way.
 
   /* ========================================================= 3. business OS */
-  // The cards and the flow strip share data-node keys. Hovering or focusing a
-  // card lights its node; left alone, the highlight walks the flow so the
-  // screen reads as a system that is connected, not a grid of boxes.
-  var bos = $(".mg-app--bos");
-  if (bos) {
-    var cards = $$(".mg-app__bcard", bos), nodes = $$(".mg-app__flownode", bos);
-    var order = ["chat", "os", "books"], at = 0, held = false;
+  // A rail of cards the visitor can scroll sideways: the arrows glide one card
+  // at a time, the wheel is turned sideways, and a drag works with the mouse.
+  var railApp = $(".mg-app--rail");
+  if (railApp) {
+    var rail = $(".mg-app__rail", railApp), track = $(".mg-app__rtrack", railApp);
+    var first = $(".mg-app__rcard", railApp);
+    var stepPx = function () { return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : 200; };
 
-    function light(key) {
-      nodes.forEach(function (n) { n.classList.toggle("is-on", n.getAttribute("data-node") === key); });
-      cards.forEach(function (c) { c.classList.toggle("is-on", c.getAttribute("data-node") === key); });
-    }
-    function walk() {
-      if (held || bos.hidden) return;
-      light(order[at]);
-      at = (at + 1) % order.length;
-    }
-    light(order[0]); at = 1;
-    if (!reduced) window.setInterval(walk, 2600);
-
-    cards.forEach(function (c) {
-      function hold() { held = true; light(c.getAttribute("data-node")); }
-      function release() { held = false; }
-      c.addEventListener("mouseenter", hold);
-      c.addEventListener("focus", hold);
-      c.addEventListener("mouseleave", release);
-      c.addEventListener("blur", release);
+    $$(".mg-app__railbtn", railApp).forEach(function (b) {
+      b.addEventListener("click", function () {
+        rail.scrollBy({ left: stepPx() * parseInt(b.getAttribute("data-dir"), 10), behavior: reduced ? "auto" : "smooth" });
+      });
     });
+    rail.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        rail.scrollBy({ left: e.deltaY, behavior: reduced ? "auto" : "smooth" });
+      }
+    }, { passive: false });
+    rail.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      rail.scrollBy({ left: stepPx() * d, behavior: reduced ? "auto" : "smooth" });
+    });
+
+    var dragX = null, dragS = 0, moved = false;
+    rail.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;          // touch scrolls natively
+      dragX = e.clientX; dragS = rail.scrollLeft; moved = false;
+      rail.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      if (Math.abs(dx) > 3) moved = true;
+      rail.scrollLeft = dragS - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (dragX === null) return;
+      dragX = null;
+      rail.classList.remove("is-dragging");
+      if (moved) {                                    // settle on the nearest card
+        var st = stepPx();
+        rail.scrollTo({ left: Math.round(rail.scrollLeft / st) * st, behavior: reduced ? "auto" : "smooth" });
+      }
+    });
+
+    // arrows dim at the ends
+    function edges() {
+      var max = rail.scrollWidth - rail.clientWidth - 1;
+      $$(".mg-app__railbtn", railApp).forEach(function (b) {
+        var d = parseInt(b.getAttribute("data-dir"), 10);
+        b.classList.toggle("is-off", d < 0 ? rail.scrollLeft <= 1 : rail.scrollLeft >= max);
+      });
+    }
+    rail.addEventListener("scroll", edges, { passive: true });
+    window.addEventListener("resize", edges);
+    // the screen starts hidden, where it has no width: measure once it shows
+    tabs.forEach(function (t) { t.addEventListener("click", function () { window.setTimeout(edges, 60); }); });
+    edges();
   }
 })();
