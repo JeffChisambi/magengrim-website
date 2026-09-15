@@ -525,26 +525,16 @@
   isolation: isolate;
 }
 
-.mg-app .mg-app__shotbg {
-  position: absolute;
-  inset: -6%;
-  z-index: 0;
-  width: 112%;
-  height: 112%;
-  max-width: none;    /* the theme caps video at 100%, which shrank this and
-                         left a strip of the screen uncovered on two sides */
-  max-height: none;
-  object-fit: cover;
-  filter: blur(16px) brightness(0.85);
-  pointer-events: none;
-}
-
 .mg-app .mg-app__shot {
-  position: relative;
-  z-index: 1;
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  max-width: none;    /* the theme caps video at 100%, which would leave a
+                         strip of the screen uncovered */
+  max-height: none;
+  object-fit: cover;  /* the recording is 16:9, the screen 1.81:1: covering
+                         crops under 2% at the sides and nothing shows through */
   user-select: none;
   -webkit-user-drag: none;
 }

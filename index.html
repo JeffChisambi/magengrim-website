@@ -46,7 +46,7 @@
 <meta name="msapplication-TileImage" content="favicon/favicon.png">
 
 <link rel="stylesheet" href="assets/css/scroll-animations.css">
-<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=7" media="all">
+<link rel="stylesheet" id="showcase-css" href="assets/css/pages/showcase.css?v=8" media="all">
 <link rel="stylesheet" href="assets/css/scroll-animations-extra.css">
 <link rel="stylesheet" href="assets/css/hero.css?v=20">
 <link rel="stylesheet" href="assets/css/nav.css">
@@ -205,11 +205,8 @@
           <!-- ============================ 1. Invest (Pine) ============================ -->
           <div class="mg-app mg-app--shot" data-screen="invest">
             <!-- a blurred copy of the same recording fills the screen behind the sharp one -->
-            <video class="mg-app__shotbg" autoplay muted loop playsinline preload="metadata" poster="assets/images/pine-site.webp?v=2" aria-hidden="true" tabindex="-1">
-              <source src="assets/video/pine-site.mp4?v=2" type="video/mp4">
-            </video>
-            <video class="mg-app__shot" autoplay muted loop playsinline preload="metadata" poster="assets/images/pine-site.webp?v=2" width="1280" height="606" aria-label="The Pine website: the easiest way to invest, with Google Play and App Store download buttons" tabindex="-1">
-              <source src="assets/video/pine-site.mp4?v=2" type="video/mp4">
+            <video class="mg-app__shot" autoplay muted loop playsinline preload="metadata" poster="assets/images/pine-site.webp?v=3" width="1280" height="720" aria-label="The Pine website: the easiest way to invest, with Google Play and App Store download buttons" tabindex="-1">
+              <source src="assets/video/pine-site.mp4?v=3" type="video/mp4">
             </video>
           </div>
 
@@ -458,10 +455,10 @@
 
 <script src="assets/js/scroll-animations.js" defer></script>
 <script src="assets/js/plugins/fixed-header.js?v=2"></script>
-<script src="assets/js/showcase.js?v=6"></script>
+<script src="assets/js/showcase.js?v=7"></script>
 <script>
 (function () {
-  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video, .mg-app__shot, .mg-app__shotbg');
+  var vids = document.querySelectorAll('.mg-fut__video, .mg-ft__video, .mg-app__shot');
   if (!vids.length) return;
   var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   function apply() {

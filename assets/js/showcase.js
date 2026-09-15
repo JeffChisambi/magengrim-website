@@ -1,6 +1,6 @@
 /* ==========================================================================
    Magengrim — "What We Build" showcase
-   Three tabs on the left drive what the laptop screen shows: a screenshot
+   Three tabs on the left drive what the laptop screen shows: a recording
    of the live Pine site, a working wallet (deposit and withdraw flows, a
    ledger) and a brand studio (rename and re-skin the app live). Figures in
    the demos are illustrative — the screen says so — and nothing leaves the
@@ -86,19 +86,8 @@
   });
 
   /* ========================================================= 1. invest */
-  // The Investment Platforms tab plays a recording of the live Pine site over
-  // a blurred copy of itself. Two decoders of one file; the blurred one just
-  // has to stay close enough to the sharp one that the edges agree.
-  var shot = $(".mg-app__shot"), shotbg = $(".mg-app__shotbg");
-  if (shot && shotbg) {
-    function align() {
-      if (Math.abs(shotbg.currentTime - shot.currentTime) > 0.12) shotbg.currentTime = shot.currentTime;
-    }
-    shot.addEventListener("play", function () { align(); shotbg.play && shotbg.play().catch(function () {}); });
-    shot.addEventListener("pause", function () { shotbg.pause(); });
-    shot.addEventListener("seeked", align);
-    window.setInterval(function () { if (!shot.paused) align(); }, 2000);
-  }
+  // The Investment Platforms tab is a plain looping recording of the live Pine
+  // site; the markup and the reduced-motion guard in the page handle it.
 
   /* ========================================================= 2. wallet */
 
