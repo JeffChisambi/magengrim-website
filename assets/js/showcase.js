@@ -86,8 +86,19 @@
   });
 
   /* ========================================================= 1. invest */
-  // The Investment Platforms tab shows a screenshot of the live Pine site;
-  // nothing to wire up.
+  // The Investment Platforms tab plays a recording of the live Pine site over
+  // a blurred copy of itself. Two decoders of one file; the blurred one just
+  // has to stay close enough to the sharp one that the edges agree.
+  var shot = $(".mg-app__shot"), shotbg = $(".mg-app__shotbg");
+  if (shot && shotbg) {
+    function align() {
+      if (Math.abs(shotbg.currentTime - shot.currentTime) > 0.12) shotbg.currentTime = shot.currentTime;
+    }
+    shot.addEventListener("play", function () { align(); shotbg.play && shotbg.play().catch(function () {}); });
+    shot.addEventListener("pause", function () { shotbg.pause(); });
+    shot.addEventListener("seeked", align);
+    window.setInterval(function () { if (!shot.paused) align(); }, 2000);
+  }
 
   /* ========================================================= 2. wallet */
 
