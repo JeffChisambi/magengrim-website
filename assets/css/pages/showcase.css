@@ -494,28 +494,27 @@
 .mg-app .mg-app__rlogo {
   order: 10;
   display: block;
-  margin: auto 0;                    /* centred in the space under the copy */
-  align-self: center;
+  margin-top: auto;
   color: #ffffff;
   object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 0 1.6cqw rgba(255, 255, 255, 0.32));
+  object-position: left bottom;
+  filter: drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
 }
 
 .mg-app .mg-app__ricon {
-  width: 13cqw;
-  height: 13cqw;
+  width: 8.4cqw;
+  height: 8.4cqw;
 }
 
 .mg-app .mg-app__rlogo {
-  width: 92%;
-  height: 12cqw;
+  width: 86%;
+  height: 8.4cqw;
 }
 
 /* the supplied SVGs come in their own colours; flattened to white */
 .mg-app img.mg-app__ricon,
 .mg-app img.mg-app__rlogo {
-  filter: brightness(0) invert(1) drop-shadow(0 0 1.6cqw rgba(255, 255, 255, 0.32));
+  filter: brightness(0) invert(1) drop-shadow(0 0 1.2cqw rgba(255, 255, 255, 0.28));
 }
 
 /* --- Small screens: the app drops its side columns ---------------------- */
@@ -523,8 +522,8 @@
 @container screen (max-width: 430px) {
   .mg-app .mg-app__rcard { flex-basis: 46cqw; padding: 1.8cqw; }
   .mg-app .mg-app__rtext { display: none; }
-  .mg-app .mg-app__ricon { width: 10cqw; height: 10cqw; }
-  .mg-app .mg-app__rlogo { height: 9cqw; }
+  .mg-app .mg-app__ricon { width: 7cqw; height: 7cqw; }
+  .mg-app .mg-app__rlogo { height: 7cqw; }
 }
 
 /* --- Page responsive ---------------------------------------------------- */
