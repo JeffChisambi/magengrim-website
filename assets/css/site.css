@@ -1,7 +1,7 @@
 /* ==========================================================================
    Magengrim — site design system
    A single sheet for every page: paper-grey ground, near-black ink, one
-   vermilion accent, hairline rules and a tight grotesque. Editorial rather
+   slate accent, hairline rules and a tight grotesque. Editorial rather
    than corporate — numbered sections, monospaced labels, generous margins.
    Everything below is hand-built and self-contained: no theme, no framework.
    ========================================================================== */
@@ -65,9 +65,10 @@
   --faint: #655f56;
 
   /* Accent */
-  --accent: #e8491d;
-  --accent-deep: #bf3510;
-  --accent-ink: #ab2f08;
+  --accent: #636e7e;
+  --accent-deep: #4a5563;
+  --accent-ink: #55606f;
+  --accent-bright: #96a1b0;
 
   /* Lines */
   --line: rgba(20, 20, 15, 0.16);
@@ -177,7 +178,7 @@ summary {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: var(--paper);
 }
 
@@ -328,7 +329,7 @@ summary {
 
 .btn--accent {
   --btn-bg: var(--accent);
-  --btn-ink: var(--ink);
+  --btn-ink: #fff;
   --btn-line: var(--accent);
   padding: 16px 26px;
 }
@@ -545,7 +546,7 @@ body.nav-open .menu {
 }
 
 .menu__list .mono {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 10px;
 }
 
@@ -1321,7 +1322,7 @@ body.nav-open .menu {
 }
 
 .step:hover .step__title {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .step__text {
@@ -1790,8 +1791,8 @@ body.nav-open .menu {
 }
 
 .contact__mail:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
 }
 
 .contact__list {
@@ -1868,8 +1869,8 @@ body.nav-open .menu {
 }
 
 .ftr__mail:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
 }
 
 .ftr__col h3 {
@@ -1911,7 +1912,7 @@ body.nav-open .menu {
 }
 
 .ftr__links a:hover {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 .ftr__links a:hover::after {
@@ -1957,7 +1958,7 @@ body.nav-open .menu {
 }
 
 .ftr__bar a:hover {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 /* --- Reveal ------------------------------------------------------------- */
@@ -2253,8 +2254,9 @@ body.nav-open .menu {
 }
 
 .sec--ink .accent,
-.ftr .accent {
-  color: var(--accent);
+.ftr .accent,
+.hero--video .accent {
+  color: var(--accent-bright);
 }
 
 /* People grid variants */
@@ -2269,8 +2271,8 @@ body.nav-open .menu {
 }
 
 .person--dark:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 
 @media (max-width: 1024px) {
@@ -2366,7 +2368,7 @@ body.nav-open .menu {
 
 /* --- Contrast passes ---------------------------------------------------- */
 
-/* Small vermilion labels need a darker step than display type does. */
+/* Small accent labels need a darker step than display type does. */
 .mono .accent,
 .sec__label .num,
 .step__n,
@@ -2381,10 +2383,10 @@ body.nav-open .menu {
 }
 
 
-/* Small accent numerals keep the bright vermilion on ink, where it passes. */
+/* Small accent numerals keep the lifted slate on ink, where it passes. */
 .sec--ink .mono .accent,
 .ftr .mono .accent {
-  color: var(--accent);
+  color: var(--accent-bright);
 }
 
 /* --- Video hero --------------------------------------------------------- */
