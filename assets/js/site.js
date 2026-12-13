@@ -66,6 +66,34 @@
     });
   }
 
+  /* --- Video hero ------------------------------------------------------- */
+
+  /* The render is decorative and heavy: keep it off when motion is reduced
+     or the hero has scrolled out of view. */
+  var heroVideo = document.querySelector(".hero__media");
+  if (heroVideo) {
+    var playHero = function () {
+      if (reduceMotion) return;
+      var p = heroVideo.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    if (reduceMotion) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    } else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) playHero();
+            else heroVideo.pause();
+          });
+        },
+        { threshold: 0.05 }
+      ).observe(heroVideo);
+    }
+  }
+
   /* --- Reveal on scroll ------------------------------------------------- */
 
   var revealItems = document.querySelectorAll(".reveal");
