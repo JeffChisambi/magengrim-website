@@ -389,19 +389,19 @@ summary {
   margin: 10px;
   border: 1px solid rgba(18, 24, 30, 0.1);
   border-radius: 6px;
-  background: rgba(241, 244, 246, 0.7);
-  background: color-mix(in srgb, var(--paper) 74%, transparent);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  backdrop-filter: blur(26px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(18, 24, 30, 0.04);
+  background: rgba(241, 244, 246, 0.48);
+  background: color-mix(in srgb, var(--paper) 48%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 2px rgba(18, 24, 30, 0.04);
   transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease),
     box-shadow 0.35s var(--ease);
 }
 
 .hdr.is-stuck {
   border-color: rgba(18, 24, 30, 0.14);
-  background: rgba(241, 244, 246, 0.84);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: rgba(241, 244, 246, 0.66);
+  background: color-mix(in srgb, var(--paper) 66%, transparent);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 10px 26px -16px rgba(18, 24, 30, 0.35);
 }
 
@@ -677,7 +677,7 @@ body.nav-open .menu {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
-  padding-block: 11px;
+  padding-block: 14px;
   background: var(--paper);
 }
 
@@ -691,28 +691,18 @@ body.nav-open .menu {
   display: flex;
   align-items: center;
   flex: none;
+  gap: clamp(36px, 4.5vw, 64px);
+  padding-right: clamp(36px, 4.5vw, 64px);
 }
 
-.ticker__group span {
-  display: inline-flex;
-  align-items: center;
-  gap: 20px;
-  padding-inline: 20px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.ticker__group span::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
+.ticker__logo {
+  display: block;
+  height: clamp(24px, 2.4vw, 30px);
+  width: auto;
+  max-width: none;
   flex: none;
+  object-fit: contain;
+  opacity: 0.88;
 }
 
 @keyframes ticker {
@@ -1831,10 +1821,40 @@ body.nav-open .menu {
 /* --- Footer ------------------------------------------------------------- */
 
 .ftr {
-  background: var(--ink);
+  position: relative;
+  isolation: isolate;
+  background: #0b0a0e url("../images/future-poster-ink.webp") center 50% / cover no-repeat;
   color: var(--paper);
   padding-top: clamp(44px, 5.6vw, 84px);
   overflow: hidden;
+}
+
+.ftr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 9, 13, 0.78) 0%,
+    rgba(10, 9, 13, 0.62) 48%,
+    rgba(10, 9, 13, 0.86) 100%
+  );
+}
+
+.ftr::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../images/hero-noise.png?v=2") repeat center top / 154px auto;
+}
+
+.ftr .shell {
+  position: relative;
+  z-index: 1;
 }
 
 .ftr .mono {
@@ -2415,10 +2435,19 @@ body.nav-open .menu {
   display: flex;
   align-items: center;
   overflow: hidden;
-  min-height: clamp(560px, calc(100svh - 72px), 940px);
-  padding-block: clamp(64px, 7.6vw, 104px) clamp(26px, 3.2vw, 42px);
+  min-height: clamp(600px, 100svh, 980px);
+  padding-block: calc(var(--header-h) + clamp(40px, 5.5vw, 76px)) clamp(26px, 3.2vw, 42px);
   background: #0b0a0e url("../images/future-poster-ink.webp") center 45% / cover no-repeat;
   color: var(--paper);
+}
+
+/* Pull the floating header over the hero video so there is no paper-grey
+   strip behind it on initial load. */
+body:has(.hero--video) .hdr {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .hero__media {
