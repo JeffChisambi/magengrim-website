@@ -88,7 +88,7 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   /* Header */
-  --header-h: 74px;
+  --header-h: 66px;
 }
 
 /* --- Reset -------------------------------------------------------------- */
@@ -399,33 +399,6 @@ summary {
   background: color-mix(in srgb, var(--paper) 92%, transparent);
 }
 
-.hdr__meta {
-  border-bottom: 1px solid var(--line-soft);
-  transition: max-height 0.45s var(--ease), opacity 0.35s var(--ease);
-  overflow: hidden;
-  max-height: 40px;
-}
-
-.hdr.is-stuck .hdr__meta {
-  max-height: 0;
-  opacity: 0;
-  border-bottom-color: transparent;
-}
-
-.hdr__meta-in {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding-block: 9px;
-  color: var(--muted);
-}
-
-.hdr__meta-in .mono {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-}
-
 .hdr__bar {
   display: flex;
   align-items: center;
@@ -443,33 +416,14 @@ summary {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  white-space: nowrap;
+  align-items: center;
+  line-height: 0;
 }
 
-.brand sup {
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  transform: translateY(-0.35em);
-}
-
-.hdr__tag {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding-left: clamp(18px, 2.4vw, 40px);
-  border-left: 1px solid var(--line);
-  line-height: 1.2;
+.brand__mark {
+  display: block;
+  width: auto;
+  height: 30px;
 }
 
 .nav {
@@ -607,21 +561,6 @@ body.nav-open .menu {
 .hero {
   padding-block: clamp(36px, 5vw, 64px) clamp(24px, 3.4vw, 44px);
   position: relative;
-}
-
-.hero__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: clamp(30px, 5vw, 60px);
-  color: var(--muted);
-}
-
-.hero__top .mono {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
 }
 
 .hero__title {
@@ -2061,10 +2000,6 @@ body.nav-open .menu {
 /* --- Responsive --------------------------------------------------------- */
 
 @media (max-width: 1180px) {
-  .hdr__tag {
-    display: none;
-  }
-
   .faq {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   }
@@ -2073,10 +2008,6 @@ body.nav-open .menu {
 @media (max-width: 1024px) {
   :root {
     --header-h: 66px;
-  }
-
-  .hdr__meta {
-    display: none;
   }
 
   .nav {
@@ -2224,20 +2155,12 @@ body.nav-open .menu {
     padding-block: 11px;
   }
 
-  .brand {
-    font-size: 20px;
+  .brand__mark {
+    height: 27px;
   }
 
   .hero {
     padding-top: 26px;
-  }
-
-  .hero__top {
-    padding-bottom: 26px;
-  }
-
-  .hero__top .hero__loc {
-    display: none;
   }
 
   .hero__title {
@@ -2478,8 +2401,8 @@ body.nav-open .menu {
   display: flex;
   align-items: center;
   overflow: hidden;
-  min-height: clamp(560px, calc(100svh - 96px), 920px);
-  padding-block: clamp(52px, 6.4vw, 88px) clamp(26px, 3.2vw, 42px);
+  min-height: clamp(560px, calc(100svh - 72px), 940px);
+  padding-block: clamp(64px, 7.6vw, 104px) clamp(26px, 3.2vw, 42px);
   background: #0b0a0e url("../images/future-poster-ink.webp") center 45% / cover no-repeat;
   color: var(--paper);
 }
@@ -2520,10 +2443,6 @@ body.nav-open .menu {
 .hero--video .shell {
   position: relative;
   z-index: 1;
-}
-
-.hero--video .hero__top {
-  color: rgba(234, 232, 226, 0.66);
 }
 
 .hero--video .hero__lede {
@@ -2575,5 +2494,13 @@ body.nav-open .menu {
 @media (prefers-reduced-motion: reduce) {
   .hero__media {
     display: none;
+  }
+}
+
+/* Narrow screens: let the hero hug its content instead of padding out a
+   full-height panel. */
+@media (max-width: 767px) {
+  .hero--video {
+    min-height: 0;
   }
 }
