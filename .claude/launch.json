@@ -4,7 +4,13 @@
     {
       "name": "magengrim-static",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8123"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8123",
+        "--bind",
+        "0.0.0.0"
+      ],
       "port": 8123
     }
   ]
